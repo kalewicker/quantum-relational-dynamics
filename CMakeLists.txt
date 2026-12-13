@@ -9,3 +9,15 @@ find_package(Python3 REQUIRED COMPONENTS Interpreter)
 add_test(NAME oracle COMMAND ${Python3_EXECUTABLE} -m unittest discover -s tests -v)
 set_tests_properties(oracle PROPERTIES WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
     ENVIRONMENT "QRD_FIXTURES=$<TARGET_FILE:qrd-fixtures>;QRD_MATRIX=$<TARGET_FILE:qrd-matrix>")
+
+find_package(LAPACK REQUIRED)
+add_executable(qrd-evolve src/evolution_fixture.cpp)
+target_compile_features(qrd-evolve PRIVATE cxx_std_20)
+target_link_libraries(qrd-evolve PRIVATE LAPACK::LAPACK)
+set_property(TEST oracle APPEND PROPERTY ENVIRONMENT "QRD_EVOLVE=$<TARGET_FILE:qrd-evolve>")
+
+add_executable(qrd-diamond tests/diamond.cpp)
+target_compile_features(qrd-diamond PRIVATE cxx_std_20)
+target_include_directories(qrd-diamond PRIVATE src)
+target_link_libraries(qrd-diamond PRIVATE LAPACK::LAPACK)
+add_test(NAME diamond COMMAND qrd-diamond)
