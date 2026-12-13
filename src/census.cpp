@@ -48,12 +48,13 @@ int main(int argc, char** argv) try {
         || n<4 || n>6 || count<0 || count>21) throw std::invalid_argument("census header");
     const std::string_view mode = argc==1 ? "" : argv[1];
     if (argc!=1) {
-        if (argc!=2 || (mode!="--potential" && mode!="--phase" && mode!="--inspect-phase") ||
+        if (argc!=2 || (mode!="--potential" && mode!="--phase" && mode!="--inspect-phase" && mode!="--fine") ||
             !(std::cin>>model.degree>>model.triangle>>model.square))
             throw std::invalid_argument("expected potential and three coefficients");
         if (mode!="--potential" && !(std::cin>>model.eta>>model.gauge))
             throw std::invalid_argument("expected flux and gauge coefficients");
     }
+    const int refinement = mode=="--fine" ? 16 : 1;
     Sector sector(n,n);
     Hamiltonian h(sector,model);
     if (mode=="--inspect-phase") {
@@ -115,9 +116,9 @@ int main(int argc, char** argv) try {
             span=std::min(span,160-tick%160);
             error+=p.estimate(span/16.);
             if (tick>=160) average+=integral(p,obs,span/16.)/10;
-            for (int j=1;j<=span;++j) {
-                x=p.advance(j/16.);
-                record(tick+j,x);
+            for (int j=1;j<=span*refinement;++j) {
+                x=p.advance(j/(16.*refinement));
+                record(tick*refinement+j,x);
             }
             tick+=span;
             ++steps;

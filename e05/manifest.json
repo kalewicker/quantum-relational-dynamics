@@ -1,0 +1,9 @@
+{
+  "id":"E05-001","sector":[6,6],"parent":"E04-001","gamma":[0.1,1,10],
+  "primary":1,"beta":1,"activity":[0.25,0.5],"resolutions":[32,64,128,256],
+  "times":[0,20],"window":[10,20],"audit_times":[0.25,1,10,15,20],
+  "threshold":0.001,"margin":0.000001,"seconds":1800,"memory_mib":4096,"workers":2,
+  "limits":{"mass":1e-8,"negative":1e-8,"population":1e-8,"initial":1e-10,"reciprocity":1e-8,
+            "quadrature":0.001,"refinement":5e-7,"kernel_refinement":1e-5,"adjoint":1e-6,
+            "native_archive":1e-9,"spectral_mean":5e-7}
+}
