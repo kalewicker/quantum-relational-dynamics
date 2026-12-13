@@ -4,9 +4,28 @@
 
 This project studies quantum evolution on a basis of simple graphs with fixed vertex and edge counts. Its first research question is whether configuration-space flux changes connectivity conditional on the starting graph while preserving the uniform ensemble mean.
 
-## Current status · M2 engineering fixtures passed
+## Current status · M3 reference validation passed
 
-The Release suite passed 24 Python tests and the native diamond test. M3 is next. Freeze the geometry evaluator and its blind calibration protocol before E01. No scientific runs have started. The (7,7) holdout remains unopened.
+[Registered protocol](e01/PROTOCOL.md) · [Per-family results](e01/E01-001/report.md) · [Graph-level observations](e01/E01-001/graphs.jsonl)
+
+E01-001 evaluated 1,146 classical graphs under rules frozen at commit ea374d4. The evaluator received only unweighted graph topology with scrambled labels. The same team controlled generation and scoring. This is an internal engineering benchmark.
+
+| Panel | Outcome |
+|---|---|
+| Fixed reference geometries | 11/11 correct across paths, rings and square, triangular and cubic tori |
+| Tiny rings | 5/5 unresolved as required |
+| Negative controls | 0/970 candidate calls, 322 explicit rejections and 648 abstentions |
+| One added edge on a ring, diagnostic only | 160/160 still classified as one-dimensional |
+
+The distinction between abstention and rejection matters. In 646 negatives the volume curve saturated too early. Two had tied largest components. Neighborhood variation rejected 320 trees and shortcut rings, and the bridge test rejected two bottlenecks. The benchmark establishes a low observed false-call rate under these rules. It does not show that scaling distinguishes every small-world graph. One added edge can change transport without changing this label. The homogeneity filter may also exclude irregular geometries.
+
+The only 3D shape was a 4,096-vertex cubic torus. Its full volume slope was 2.538, its later slope 2.722 and its mean heat slope 3.105. Only the later slope agrees with the heat slope within 0.5, as specified before validation. This is a finite-size classification, with no evidence of a scale-invariant phase.
+
+The full Release suite passed 29 Python tests and the native diamond fixture. Use `.venv/bin/python -m e01.run --verify` to check output hashes and reproduce the report without generating new graphs. The frozen panel is retired from future validation.
+
+**Next is M4 and E02 planning.** Build the bounded experiment runner and freeze the six-vertex kinetic census before execution. E02–E08 have not started. The seven-vertex quantum holdout remains unopened.
+
+## M2 · Engineering fixtures passed
 
 ### E00 · Low-energy spectrum and reference controls
 

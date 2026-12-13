@@ -1,0 +1,10 @@
+{
+  "revision": "ea374d4a5249a5372db559990e5f871234d3232c",
+  "python": "3.12.13",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "networkx": "3.7",
+  "platform": "Darwin",
+  "arch": "arm64",
+  "planned": 1146
+}
