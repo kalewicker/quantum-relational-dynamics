@@ -4,7 +4,19 @@
 
 This project studies quantum evolution on a basis of simple graphs with fixed vertex and edge counts. Its first research question is whether configuration-space flux changes connectivity conditional on the starting graph while preserving the uniform ensemble mean.
 
-## Current status · E03-001 complete
+## Current status · M5 in progress, E04-001 complete
+
+[Protocol](e04/PROTOCOL.md) · [All signed changes, controls and numerical checks](e04/results.md) · [Checksummed records](e04/E04-001)
+
+At six vertices and six edges, adding the preselected synthetic flux (π/4) changed the time-averaged largest-component fraction by **0.271 percentage points RMS** across the 21 starting graph types. This exceeded the 0.1-point pilot threshold. We weighted each type by its number of labelings. The signed differences canceled to numerical precision, leaving the uniform population mean at 136/143.
+
+The secondary connectivity measure helps explain the cancellation. Over times 10–20, initially disconnected graphs were connected with average probability 64.31% under flux versus 62.54% at zero. Initially connected graphs were disconnected with average probability 23.63% versus 22.98%. Those changes balance after weighting by stratum size. These are probabilities at observation times, not counts of transitions.
+
+All 105 new trajectories and the 21 archived E03 L-gridzm controls passed the frozen checks. Diagonal energies, transition magnitudes and the first two energy moments of every basis start matched. A nontrivial loop verified the intervention. Pure rephasing reproduced integrated fractions within 3.6e-14. A separate dense implementation checked the two-triangle start in every arm. The six-vertex result establishes phase sensitivity for this Hamiltonian. Both primary arms are coherent, so this comparison alone cannot establish a need for coherence or the emergence of spatial geometry.
+
+The registration was frozen at `4bb393c` and is consumed. Use `.venv/bin/python -m e04.run --verify` to check hashes and reconstruct the measurements. **Next is the E05 dephasing and classical comparison pilot.** Freeze the sampling budget, activity matching and treatment of missing overlap before execution. No E05–E08 runs have started. The seven-vertex holdout remains closed.
+
+## E03-001 · Structural biases
 
 [Protocol](e03/PROTOCOL.md) · [All 43 comparisons](e03/results.md) · [Checksummed records](e03/E03-001)
 
@@ -15,8 +27,6 @@ The degree penalty partly closed the gap between adjacency and Laplacian kinetic
 All four isolated triangle or square interventions at zero degree penalty exceeded the threshold under Laplacian kinetics. None did under adjacency kinetics. At fixed degree coefficient 0.5, **three of eight** corner interaction contrasts exceeded it. These interactions describe the connectivity response to combining two additive energy terms. They do not establish a new microscopic interaction.
 
 The protocol was frozen at `e6a5934`. The pilot took 587 seconds. All 630 new trajectories passed, plus 84 reused E02 controls. The maximum discrepancy from the separate dense two-triangle calculation across 34 arms was 7.77e-14 in integrated fraction units. That check covers one start per arm. The 36 Python tests and native diamond fixture passed. Run `.venv/bin/python -m e03.run --verify` to check the raw record and recompute the summaries in the locked environment. Both E02 and E03 registrations are consumed.
-
-**Next** is preparation of the E04 matched flux pilot in PLAN.md. Preserve the preselected mixed Laplacian model with degree 0.5, triangle 0 and square −0.5 (zero-phase reference E03 L-gridzm). Compare eta = pi/4 with zero. Require a loop witness, a gauge control and matching diagonals and transition magnitudes. Retain the uniform population null. Same-time pairwise reciprocity in E02 and E03 relies on real symmetry and cannot be assumed for complex flux. E03 used zero flux throughout. It does not establish a quantum coherence advantage or spatial dimension. The seven-vertex holdout remains closed.
 
 ## E02-001 · Kinetic census
 

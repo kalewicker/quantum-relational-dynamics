@@ -1,0 +1,17 @@
+{
+  "revision": "4bb393c3c236f48c564bbdf193680089d465b5a3",
+  "binary": "efadd8c5949f7477ff1877b7f9df395023cbcd04d939e09a6fbead87e8c2be97",
+  "manifest": "e9587890644562038e87da2dccf8ec7797d4150d98ede058c002abebcd7e518b",
+  "parent": "853f61b3d3afa9f0d5822338f6c0df02fe24408151970a44b067a6327a9756f1",
+  "zero": "4dae94142cc9e01accd93d22c831fc961f288a568541f2c4082faeec7f5b9132",
+  "basis": "deb9b9cb3ae4e27d22de7c147df82a84ff010f261c3d80af8ae91739ef96a5ae",
+  "python": "3.12.13",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "system": "Darwin",
+  "arch": "arm64",
+  "compiler": "Apple clang version 17.0.0 (clang-1700.6.4.2)",
+  "estimated_bytes": 1610612736,
+  "cap_bytes": 4294967296,
+  "planned": 105
+}
