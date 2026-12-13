@@ -4,7 +4,21 @@
 
 This project studies quantum evolution on a basis of simple graphs with fixed vertex and edge counts. Its first research question is whether configuration-space flux changes connectivity conditional on the starting graph while preserving the uniform ensemble mean.
 
-## Current status · M2 in progress
+## Current status · M2 engineering fixtures passed
+
+The Release suite passed 24 Python tests and the native diamond test. M3 is next. Freeze the geometry evaluator and its blind calibration protocol before E01. No scientific runs have started. The (7,7) holdout remains unopened.
+
+### E00 · Low-energy spectrum and reference controls
+
+The C++ solver builds a fully reorthogonalized block Krylov space, diagonalizes its Hermitian projection with LAPACK ZHEEV and restarts with the lowest Ritz vectors. It checks each residual against 1e-10 times max(1, |energy|). The independent dense oracle recovered the same five lowest energies for three (5,5) fixtures with a 40-vector capacity. All three needed four restarts. The largest independently scaled residual was 2.72e-11 against the E00 limit of 1e-8.
+
+The (4,3) switch-only Laplacian has 14 ground directions and a gap of 2. Retaining 15 directions with capacity 16 initially exhausted 24 restarts because the basis expanded in energy order. Expanding the largest residuals first recovered the rank-14 projector in four restarts. The two tested ground projectors differed from the dense reference by less than 6e-15 in Frobenius norm. Solver seeds test numerical consistency only.
+
+Ground probabilities are the normalized diagonal of the cluster projector. The fixture uses absolute cluster resolution 1e-8. It rejects unresolved boundaries and partial spectra with no separated level. A completely flat full spectrum has no excitation gap. Small residuals alone cannot establish completeness beyond the verified fixtures.
+
+The Python controls check orbit projection on invariant starts, labeled dephasing, the three-state chain, basis rephasing and the singlet CHSH reference. The checkpoint bridge stores little-endian complex128 amplitudes, time, version and hashes of caller-supplied model and basis descriptors under a SHA-256 checksum. It publishes by a same-directory hard link to prevent overwrites. Tests cover native resume, interrupted publication, corruption and incompatible metadata. This bridge requires hard-link support and does not yet implement a campaign runner.
+
+### M2 · Real-time evolution
 
 Native real-time evolution uses Hermitian Lanczos with two reorthogonalization passes and LAPACK DSteV on the real tridiagonal projection. CSR and matrix-free backends share the same row generator. Both retain the 5,005-state guard. The fixture executable is restricted to five vertices.
 
@@ -23,8 +37,6 @@ All 15 Python tests and the native diamond test passed in a Release build with A
 | Reversal L2 | 7.21e-14 | 1.41e-11 |
 
 Separate tests check Krylov dimensions 16 and 32, uneven time subdivision, matrix-free agreement, random-vector adjoint symmetry, invariant states, and rejection of a deliberately inadequate step budget. The adjoint test scales the absolute discrepancy by the larger of 1 and the two inner-product magnitudes.
-
-**E00 remains open.** Next implement and independently verify low eigenpairs, including degenerate subspaces. Checkpointing, quotient, dephasing and remaining analytic controls are outstanding. The volume-window helper only tests eligibility. E01 blind calibration and registration remain outstanding. No E02–E08 runs have started. The (7,7) holdout is reserved.
 
 ## M1 · Sparse Hamiltonian
 

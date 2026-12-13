@@ -21,3 +21,8 @@ target_compile_features(qrd-diamond PRIVATE cxx_std_20)
 target_include_directories(qrd-diamond PRIVATE src)
 target_link_libraries(qrd-diamond PRIVATE LAPACK::LAPACK)
 add_test(NAME diamond COMMAND qrd-diamond)
+
+add_executable(qrd-spectrum src/spectrum_fixture.cpp)
+target_compile_features(qrd-spectrum PRIVATE cxx_std_20)
+target_link_libraries(qrd-spectrum PRIVATE LAPACK::LAPACK)
+set_property(TEST oracle APPEND PROPERTY ENVIRONMENT "QRD_SPECTRUM=$<TARGET_FILE:qrd-spectrum>")
