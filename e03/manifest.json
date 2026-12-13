@@ -1,0 +1,379 @@
+{
+  "id": "E03-001",
+  "sector": [
+    6,
+    6
+  ],
+  "eta": 0,
+  "J1": 1,
+  "J3": 0,
+  "arms": {
+    "A-base": {
+      "kinetic": "A",
+      "coefficients": [
+        0.5,
+        0,
+        0,
+        0
+      ],
+      "archive": "mixed-A"
+    },
+    "A-j0": {
+      "kinetic": "A",
+      "coefficients": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "archive": "R1-A"
+    },
+    "A-j1": {
+      "kinetic": "A",
+      "coefficients": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "archive": null
+    },
+    "A-degree": {
+      "kinetic": "A",
+      "coefficients": [
+        0.5,
+        0.5,
+        0,
+        0
+      ],
+      "archive": null
+    },
+    "A-strong": {
+      "kinetic": "A",
+      "coefficients": [
+        0.5,
+        2,
+        0,
+        0
+      ],
+      "archive": null
+    },
+    "A-trianglem": {
+      "kinetic": "A",
+      "coefficients": [
+        0.5,
+        0,
+        -0.5,
+        0
+      ],
+      "archive": null
+    },
+    "A-squarem": {
+      "kinetic": "A",
+      "coefficients": [
+        0.5,
+        0,
+        0,
+        -0.5
+      ],
+      "archive": null
+    },
+    "A-trianglep": {
+      "kinetic": "A",
+      "coefficients": [
+        0.5,
+        0,
+        0.5,
+        0
+      ],
+      "archive": null
+    },
+    "A-squarep": {
+      "kinetic": "A",
+      "coefficients": [
+        0.5,
+        0,
+        0,
+        0.5
+      ],
+      "archive": null
+    },
+    "L-base": {
+      "kinetic": "L",
+      "coefficients": [
+        0.5,
+        0,
+        0,
+        0
+      ],
+      "archive": "mixed-L"
+    },
+    "L-j0": {
+      "kinetic": "L",
+      "coefficients": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "archive": "R1-L"
+    },
+    "L-j1": {
+      "kinetic": "L",
+      "coefficients": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "archive": null
+    },
+    "L-degree": {
+      "kinetic": "L",
+      "coefficients": [
+        0.5,
+        0.5,
+        0,
+        0
+      ],
+      "archive": null
+    },
+    "L-strong": {
+      "kinetic": "L",
+      "coefficients": [
+        0.5,
+        2,
+        0,
+        0
+      ],
+      "archive": null
+    },
+    "L-trianglem": {
+      "kinetic": "L",
+      "coefficients": [
+        0.5,
+        0,
+        -0.5,
+        0
+      ],
+      "archive": null
+    },
+    "L-squarem": {
+      "kinetic": "L",
+      "coefficients": [
+        0.5,
+        0,
+        0,
+        -0.5
+      ],
+      "archive": null
+    },
+    "L-trianglep": {
+      "kinetic": "L",
+      "coefficients": [
+        0.5,
+        0,
+        0.5,
+        0
+      ],
+      "archive": null
+    },
+    "L-squarep": {
+      "kinetic": "L",
+      "coefficients": [
+        0.5,
+        0,
+        0,
+        0.5
+      ],
+      "archive": null
+    },
+    "A-gridmm": {
+      "kinetic": "A",
+      "coefficients": [
+        0.5,
+        0.5,
+        -0.5,
+        -0.5
+      ],
+      "archive": null
+    },
+    "A-gridmz": {
+      "kinetic": "A",
+      "coefficients": [
+        0.5,
+        0.5,
+        -0.5,
+        0
+      ],
+      "archive": null
+    },
+    "A-gridmp": {
+      "kinetic": "A",
+      "coefficients": [
+        0.5,
+        0.5,
+        -0.5,
+        0.5
+      ],
+      "archive": null
+    },
+    "A-gridzm": {
+      "kinetic": "A",
+      "coefficients": [
+        0.5,
+        0.5,
+        0,
+        -0.5
+      ],
+      "archive": null
+    },
+    "A-gridzp": {
+      "kinetic": "A",
+      "coefficients": [
+        0.5,
+        0.5,
+        0,
+        0.5
+      ],
+      "archive": null
+    },
+    "A-gridpm": {
+      "kinetic": "A",
+      "coefficients": [
+        0.5,
+        0.5,
+        0.5,
+        -0.5
+      ],
+      "archive": null
+    },
+    "A-gridpz": {
+      "kinetic": "A",
+      "coefficients": [
+        0.5,
+        0.5,
+        0.5,
+        0
+      ],
+      "archive": null
+    },
+    "A-gridpp": {
+      "kinetic": "A",
+      "coefficients": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "archive": null
+    },
+    "L-gridmm": {
+      "kinetic": "L",
+      "coefficients": [
+        0.5,
+        0.5,
+        -0.5,
+        -0.5
+      ],
+      "archive": null
+    },
+    "L-gridmz": {
+      "kinetic": "L",
+      "coefficients": [
+        0.5,
+        0.5,
+        -0.5,
+        0
+      ],
+      "archive": null
+    },
+    "L-gridmp": {
+      "kinetic": "L",
+      "coefficients": [
+        0.5,
+        0.5,
+        -0.5,
+        0.5
+      ],
+      "archive": null
+    },
+    "L-gridzm": {
+      "kinetic": "L",
+      "coefficients": [
+        0.5,
+        0.5,
+        0,
+        -0.5
+      ],
+      "archive": null
+    },
+    "L-gridzp": {
+      "kinetic": "L",
+      "coefficients": [
+        0.5,
+        0.5,
+        0,
+        0.5
+      ],
+      "archive": null
+    },
+    "L-gridpm": {
+      "kinetic": "L",
+      "coefficients": [
+        0.5,
+        0.5,
+        0.5,
+        -0.5
+      ],
+      "archive": null
+    },
+    "L-gridpz": {
+      "kinetic": "L",
+      "coefficients": [
+        0.5,
+        0.5,
+        0.5,
+        0
+      ],
+      "archive": null
+    },
+    "L-gridpp": {
+      "kinetic": "L",
+      "coefficients": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "archive": null
+    }
+  },
+  "aliases": {
+    "A-gridzz": "A-degree",
+    "L-gridzz": "L-degree"
+  },
+  "time": [
+    0,
+    20,
+    321
+  ],
+  "window": [
+    10,
+    20
+  ],
+  "workers": 6,
+  "seconds": 1800,
+  "memory_mib": 4096,
+  "threshold": 0.001,
+  "margin": 1e-07,
+  "checks": {
+    "norm": 1e-09,
+    "energy": 1e-08,
+    "reverse": 1e-07,
+    "population": 1e-09,
+    "balance": 1e-09,
+    "estimate": 1.01e-10,
+    "quadrature": 0.001
+  }
+}

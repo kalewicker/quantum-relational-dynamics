@@ -3,6 +3,7 @@
 #include <iomanip>
 #include <iostream>
 #include <queue>
+#include <string_view>
 
 using namespace qrd;
 
@@ -38,13 +39,16 @@ double integral(const detail::Projection& p, const std::vector<double>& obs, dou
     return dt*p.scale*p.scale*(1+sum);
 }
 
-int main() try {
+int main(int argc, char** argv) try {
     std::ios::sync_with_stdio(false);
     std::cout << std::setprecision(17);
     int n, count;
     Model model;
     if (!(std::cin>>n>>model.weights[0]>>model.weights[1]>>model.laplacian>>count)
         || n<4 || n>6 || count<0 || count>21) throw std::invalid_argument("census header");
+    if (argc!=1 && (argc!=2 || std::string_view(argv[1])!="--potential" ||
+                   !(std::cin>>model.degree>>model.triangle>>model.square)))
+        throw std::invalid_argument("expected --potential and three coefficients");
     Sector sector(n,n);
     Hamiltonian h(sector,model);
     if (!count) {
