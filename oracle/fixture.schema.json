@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object", "additionalProperties": false,
+  "required": ["version","experiment","vertices","edges","times","eta_pi","tolerance"],
+  "properties": {
+    "version":{"const":1}, "experiment":{"const":"E00"},
+    "vertices":{"const":5}, "edges":{"const":5},
+    "times":{"type":"array","minItems":2,"uniqueItems":true,"items":{"type":"number","minimum":0,"maximum":20}},
+    "eta_pi":{"const":0.25}, "tolerance":{"type":"number","exclusiveMinimum":0,"maximum":1e-10}
+  }
+}

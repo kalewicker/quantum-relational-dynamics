@@ -1,0 +1,11 @@
+cmake_minimum_required(VERSION 3.20)
+project(qrd LANGUAGES CXX)
+add_executable(qrd-fixtures src/fixtures.cpp)
+target_compile_features(qrd-fixtures PRIVATE cxx_std_20)
+add_executable(qrd-matrix src/matrix_fixture.cpp)
+target_compile_features(qrd-matrix PRIVATE cxx_std_20)
+enable_testing()
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+add_test(NAME oracle COMMAND ${Python3_EXECUTABLE} -m unittest discover -s tests -v)
+set_tests_properties(oracle PROPERTIES WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+    ENVIRONMENT "QRD_FIXTURES=$<TARGET_FILE:qrd-fixtures>;QRD_MATRIX=$<TARGET_FILE:qrd-matrix>")
