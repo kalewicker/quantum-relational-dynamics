@@ -1,0 +1,14 @@
+{
+  "revision": "ad8524180c1fe590239a3c223b4bf80d82e17af6",
+  "binary": "d12079e20a704caae2aa76728c7b31548a81dbe1817343a78be638e6801e4a76",
+  "manifest": "aeeda65d799e34d68834d7de76b51b6f22afd91648b94bad23aa297bc4bb1c51",
+  "compiler": "Apple clang version 17.0.0 (clang-1700.6.4.2)",
+  "system": "Darwin",
+  "arch": "arm64",
+  "python": "3.12.13",
+  "numpy": "2.5.5",
+  "basis_hash": "deb9b9cb3ae4e27d22de7c147df82a84ff010f261c3d80af8ae91739ef96a5ae",
+  "estimated_bytes": 2147483648,
+  "cap_bytes": 4294967296,
+  "planned": 126
+}

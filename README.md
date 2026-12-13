@@ -4,7 +4,21 @@
 
 This project studies quantum evolution on a basis of simple graphs with fixed vertex and edge counts. Its first research question is whether configuration-space flux changes connectivity conditional on the starting graph while preserving the uniform ensemble mean.
 
-## Current status · M3 reference validation passed
+## Current status · M4 in progress, E02-001 complete
+
+[Protocol](e02/PROTOCOL.md) · [Results and every signed comparison](e02/results.md) · [Checksummed record](e02/E02-001)
+
+With six vertices and six edges, adding the rewrite-mobility diagonal changed how connected the system was **conditional on the start**. Under the registered mixed rule the weighted RMS difference in time-averaged largest-component fraction was **1.525 percentage points**, above the 0.1-point pilot threshold. The corresponding signed mean canceled to numerical precision. The uniform labeled population mean stayed at 136/143 (95.105%) under both conventions. These calculations use the 21 starting orbits weighted by all 5,005 labelings. There is no sampling error over starts.
+
+For two disconnected triangles, the mixed-rule mean fell from 93.07% to 82.35%. For the six-cycle it rose from 95.62% to 97.27%. Both graphs have degree two everywhere. The two-triangle orbit represents just 10 labelings and accounts for 9.88% of the mixed squared contrast. These examples describe the census and do not define new tests.
+
+All 126 registered trajectories completed in 96.2 seconds under the 1,800-second cap. The largest 321-grid discrepancy from spectral integration was 0.00698 percentage points. A separate dense calculation using the subgroup fixing two triangles checked this one start across all six arms. Its integrated means agreed within 3.4e-14 in fraction units. This internal check uses an independent operator construction. It does not independently verify every start.
+
+The two conventions differ by a diagonal term that depends on available moves. Both used zero flux and zero explicit potential. The result establishes a kinetic baseline for this finite model. It does not establish a coherence advantage, net geometric preference or spatial dimension.
+
+Run `.venv/bin/python -m e02.run --verify` to verify the raw hashes and recompute the summary in the locked environment, and `.venv/bin/python -m e02.audit` for the separate dense check. The registration is consumed. No E03–E08 runs have started. Next prepare E03-001, removing algebraically equivalent arms before freezing the degree and motif pilot. The seven-vertex holdout remains closed.
+
+## M3 · Reference validation passed
 
 [Registered protocol](e01/PROTOCOL.md) · [Per-family results](e01/E01-001/report.md) · [Graph-level observations](e01/E01-001/graphs.jsonl)
 
@@ -22,8 +36,6 @@ The distinction between abstention and rejection matters. In 646 negatives the v
 The only 3D shape was a 4,096-vertex cubic torus. Its full volume slope was 2.538, its later slope 2.722 and its mean heat slope 3.105. Only the later slope agrees with the heat slope within 0.5, as specified before validation. This is a finite-size classification, with no evidence of a scale-invariant phase.
 
 The full Release suite passed 29 Python tests and the native diamond fixture. Use `.venv/bin/python -m e01.run --verify` to check output hashes and reproduce the report without generating new graphs. The frozen panel is retired from future validation.
-
-**Next is M4 and E02 planning.** Build the bounded experiment runner and freeze the six-vertex kinetic census before execution. E02–E08 have not started. The seven-vertex quantum holdout remains unopened.
 
 ## M2 · Engineering fixtures passed
 
