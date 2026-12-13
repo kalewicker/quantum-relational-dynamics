@@ -1,0 +1,9 @@
+{
+  "id":"E02-001", "sector":[6,6], "potential":[0,0,0], "eta":0,
+  "rules":{"R1":[1,0],"R2":[0,1],"mixed":[1,0.5]},
+  "kinetics":["A","L"], "workers":6, "seconds":1800, "memory_mib":4096,
+  "grid":[0,20,321], "window":[10,20], "dimension":40,
+  "meaningful_rms":0.001,"error_allowance":0.0000001,
+  "checks":{"norm":1e-9,"energy":1e-8,"reverse":1e-7,"population":1e-9,
+            "balance":1e-9,"estimate":1.01e-10,"quadrature":0.001}
+}
