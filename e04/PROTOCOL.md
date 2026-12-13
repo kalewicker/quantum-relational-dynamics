@@ -1,0 +1,23 @@
+# E04-001 · Conditional flux sensitivity
+
+This is the six-vertex development pilot in PLAN.md §4.3.1. Freeze this commit before trajectories. No E05, confirmation, new phase feature or held-out size is authorized by this record. No configuration was ranked for promotion.
+
+## Fixed interventions
+
+Use the full labeled (6,6) basis with J_ref=1, mixed R1 and R2 weights 1 and 0.5, R3 off, Laplacian convention, degree target 2 and potential coefficients (0.5, 0, −0.5). Use the archived E03-001 L-gridzm zero arm after hash and replay verification. Reuse all 21 E02 ordinary basis representatives and label counts. One new pure gauge and four new flux arms give 105 new trajectories plus 21 archived controls. The manifest arm pair is [eta divided by pi, gauge coefficient in radians].
+
+For a source j and target i aggregate real weights first. Multiply the off-diagonal by exp(i phi) with phi = eta (a_j b_i − a_i b_j) + gauge (a_i − a_j), a triangles and b wedges. Apply the gauge to the initial vector too. The real diagonal uses unphased mobility. The only primary comparison is eta = pi/4 versus zero. Negative pi/4 tests the transpose relation. The pi/2 and pi arms are descriptive. No secondary p-values or model selection.
+
+Before propagation compare every native sparse entry for support, diagonal, magnitude, orientation and Hermiticity. Match the first two energy moments on every basis vector. Maximum absolute discrepancy 1e-12. Store the moments for the 21 starts. Compute relative loop products on all fundamental cycles of a breadth-first tree rooted at rank zero. Require distance from unity at most 1e-10 for pure gauge and zero, and at least one witness above 1e-8 for each flux. A missing witness blocks the pilot as degenerate. Finish and validate the pure gauge before opening flux arms. Require its orbit masses at every time and all integrated means to agree with zero within 1e-10.
+
+## Estimands and checks
+
+Use full 5,005-state native CSR, 40-vector reorthogonalized Lanczos and the E02 step budget. For each start integrate the expected fraction in the largest connected component over times 10–20 by projected spectral integration, divided by 10. Take the signed flux-minus-zero differences before computing RMS weighted by orbit sizes divided by 5,005. Report all signed changes, their weighted mean and squared contributions. Above requires RMS minus 1e-7 to exceed 0.001, below requires RMS plus 1e-7 below 0.001, else unresolved. This repeats the E02/E03 engineering margin and 0.1 percentage point pilot threshold. No sampling interval applies. The signed mean must be within 2e-9 of zero.
+
+Report forward and reverse conditional probabilities of crossing between disconnected and connected strata under uniform starts within each stratum. These describe the observed graph at time t relative to preparation, without intervening measurements. Compute averages by composite trapezoids on the 81, 161 and 321 sample grids covering 0–20, keeping 10–20 inclusive. Use 321 for descriptive values. Require 161-to-321 changes at most 0.001 per direction. At every time the forward probability times 1345/5005 must equal the reverse probability times 3660/5005 within 1e-9.
+
+Retain all E02 numerical checks per manifest except same-time pairwise reciprocity, which holds for real or pure-gauge arms only (zero, gauge and pi to numerical precision). For opposite flux require the orbit-size-weighted joint transition arrays to be transposes at each time within 1e-9. Always check uniform destination populations, full reachability and weighted integrated mean 136/143. Check 321-grid largest-component averages against projected integrals within 0.001 per start. Compare every arm with a separate complex dense spectral calculation for the two-triangle start in the 109 stabilizer blocks. Require maximum absolute discrepancies at most 1e-8 for all orbit masses and the integrated mean. Grid convergence is a diagnostic, not a certificate for arbitrary windows.
+
+## Stop and reporting
+
+Maximum four workers, 1,800 seconds shared execution deadline and 256 MiB estimated per worker plus 512 MiB controller under min(4 GiB, 40% physical memory). E03 timings predict about two 100-second waves. Consume on output directory creation. Keep completed starts and the incomplete remainder, including unstarted arms. No replacement or outcome-dependent retry. Any missing trajectory, failed control or failed audit blocks interpretation. Archive E02-format raw records, operator checks, timings, hashes and report. Verify by replay before interpretation. A pass can establish sensitivity to a synthetic phase within this finite model. It cannot establish coherence necessity, net selection, extended geometry or replication.

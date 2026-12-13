@@ -14,6 +14,7 @@ struct Model {
     double degree = 0, triangle = 0, square = 0;
     bool laplacian = true;
     double eta = 0;
+    double gauge = 0; // rephase each graph by exp(i gauge * triangles)
 };
 
 // Cache per-graph features but regenerate transitions on each application.
@@ -26,7 +27,7 @@ public:
         if (sector.size() > 5005) throw std::length_error("small sector backend limit");
         for (double w : model.weights)
             if (!std::isfinite(w) || w < 0) throw std::invalid_argument("invalid kinetic weight");
-        for (double v : {model.degree, model.triangle, model.square, model.eta})
+        for (double v : {model.degree, model.triangle, model.square, model.eta, model.gauge})
             if (!std::isfinite(v)) throw std::invalid_argument("nonfinite parameter");
 
         features.reserve(sector.size());
@@ -54,7 +55,8 @@ public:
             if (!w) continue;
             const auto& source = features[j];
             double angle = model.eta * (source.triangles * target.wedges
-                                       - target.triangles * source.wedges);
+                                       - target.triangles * source.wedges)
+                         + model.gauge * (target.triangles - source.triangles);
             if (!std::isfinite(w) || !std::isfinite(angle))
                 throw std::overflow_error("nonfinite Hamiltonian entry");
             emit(j, i == j ? Complex(w) : -std::polar(w, angle));

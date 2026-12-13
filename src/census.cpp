@@ -46,11 +46,22 @@ int main(int argc, char** argv) try {
     Model model;
     if (!(std::cin>>n>>model.weights[0]>>model.weights[1]>>model.laplacian>>count)
         || n<4 || n>6 || count<0 || count>21) throw std::invalid_argument("census header");
-    if (argc!=1 && (argc!=2 || std::string_view(argv[1])!="--potential" ||
-                   !(std::cin>>model.degree>>model.triangle>>model.square)))
-        throw std::invalid_argument("expected --potential and three coefficients");
+    const std::string_view mode = argc==1 ? "" : argv[1];
+    if (argc!=1) {
+        if (argc!=2 || (mode!="--potential" && mode!="--phase" && mode!="--inspect-phase") ||
+            !(std::cin>>model.degree>>model.triangle>>model.square))
+            throw std::invalid_argument("expected potential and three coefficients");
+        if (mode!="--potential" && !(std::cin>>model.eta>>model.gauge))
+            throw std::invalid_argument("expected flux and gauge coefficients");
+    }
     Sector sector(n,n);
     Hamiltonian h(sector,model);
+    if (mode=="--inspect-phase") {
+        for (std::size_t i=0;i<h.size();++i)
+            for (auto [j,z]:h.row(i))
+                std::cout << i << ' ' << j << ' ' << z.real() << ' ' << z.imag() << '\n';
+        return 0;
+    }
     if (!count) {
         State x(h.size(),1.);
         x[0]=2.;
@@ -74,7 +85,8 @@ int main(int argc, char** argv) try {
         auto root=sector.rank(mask);
         if (labels[root]!=id) throw std::invalid_argument("wrong orbit");
         State x(h.size());
-        x[root]=1;
+        const auto initial=std::polar(1., model.gauge*sector.features(mask).triangles);
+        x[root]=initial;
         std::vector<bool> seen(h.size());
         std::queue<Mask> queue;
         queue.push(root);
@@ -85,7 +97,7 @@ int main(int argc, char** argv) try {
             auto v=queue.front(); queue.pop();
             for (auto [j,w]:h.row(v)) if (!seen[j]) {seen[j]=true; queue.push(j);}
         }
-        double energy=h.apply(x)[root].real(), error=0, average=0;
+        double energy=inner(x,h.apply(x)).real(), error=0, average=0;
         int steps=0;
         auto record=[&](int tick,const State& y) {
             std::vector<double> mass(count);
@@ -111,7 +123,7 @@ int main(int argc, char** argv) try {
             ++steps;
         }
         auto back=evolve(h,x,-20,40,1e-10);
-        back.state[root]-=1.;
+        back.state[root]-=initial;
         std::cout << block << ' ' << steps << ' ' << error << ' ' << average << ' '
                   << length(back.state) << '\n' << std::flush;
     }
