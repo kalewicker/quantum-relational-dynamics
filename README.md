@@ -4,7 +4,21 @@
 
 This project studies quantum evolution on a basis of simple graphs with fixed vertex and edge counts. Its first research question is whether configuration-space flux changes connectivity conditional on the starting graph while preserving the uniform ensemble mean.
 
-## Current status · M4 in progress, E02-001 complete
+## Current status · E03-001 complete
+
+[Protocol](e03/PROTOCOL.md) · [All 43 comparisons](e03/results.md) · [Checksummed records](e03/E03-001)
+
+The six-vertex pilot tested whether explicit degree and cycle terms change connectivity conditional on the initial graph. Under mixed Laplacian kinetics, raising the degree coefficient from zero to 0.5 changed the time-averaged largest-component fraction by **0.575 percentage points RMS**, above the 0.1-point exploratory threshold. The signed population change canceled to numerical precision. Starting from two triangles, the mean rose from 82.35% to 85.83%. Starting from the six-cycle, it fell from 97.27% to 97.00%.
+
+The degree penalty partly closed the gap between adjacency and Laplacian kinetics at 0.5. At 2 the difference exceeded its zero-penalty value. The RMS gaps were 1.525, 0.812 and 2.409 percentage points respectively. Mixed kinetics retains a switch-mobility diagonal, so the R1-only algebraic cancellation does not apply.
+
+All four isolated triangle or square interventions at zero degree penalty exceeded the threshold under Laplacian kinetics. None did under adjacency kinetics. At fixed degree coefficient 0.5, **three of eight** corner interaction contrasts exceeded it. These interactions describe the connectivity response to combining two additive energy terms. They do not establish a new microscopic interaction.
+
+The protocol was frozen at `e6a5934`. The pilot took 587 seconds. All 630 new trajectories passed, plus 84 reused E02 controls. The maximum discrepancy from the separate dense two-triangle calculation across 34 arms was 7.77e-14 in integrated fraction units. That check covers one start per arm. The 36 Python tests and native diamond fixture passed. Run `.venv/bin/python -m e03.run --verify` to check the raw record and recompute the summaries in the locked environment. Both E02 and E03 registrations are consumed.
+
+**Next** is preparation of the E04 matched flux pilot in PLAN.md. Preserve the preselected mixed Laplacian model with degree 0.5, triangle 0 and square −0.5 (zero-phase reference E03 L-gridzm). Compare eta = pi/4 with zero. Require a loop witness, a gauge control and matching diagonals and transition magnitudes. Retain the uniform population null. Same-time pairwise reciprocity in E02 and E03 relies on real symmetry and cannot be assumed for complex flux. E03 used zero flux throughout. It does not establish a quantum coherence advantage or spatial dimension. The seven-vertex holdout remains closed.
+
+## E02-001 · Kinetic census
 
 [Protocol](e02/PROTOCOL.md) · [Results and every signed comparison](e02/results.md) · [Checksummed record](e02/E02-001)
 
@@ -16,7 +30,7 @@ All 126 registered trajectories completed in 96.2 seconds under the 1,800-second
 
 The two conventions differ by a diagonal term that depends on available moves. Both used zero flux and zero explicit potential. The result establishes a kinetic baseline for this finite model. It does not establish a coherence advantage, net geometric preference or spatial dimension.
 
-Run `.venv/bin/python -m e02.run --verify` to verify the raw hashes and recompute the summary in the locked environment, and `.venv/bin/python -m e02.audit` for the separate dense check. The registration is consumed. No E03–E08 runs have started. Next prepare E03-001, removing algebraically equivalent arms before freezing the degree and motif pilot. The seven-vertex holdout remains closed.
+Run `.venv/bin/python -m e02.run --verify` to verify the raw hashes and recompute the summary in the locked environment, and `.venv/bin/python -m e02.audit` for the separate dense check.
 
 ## M3 · Reference validation passed
 
