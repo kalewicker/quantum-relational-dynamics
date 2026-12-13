@@ -1,0 +1,24 @@
+{
+  "id": "E01-001",
+  "base_seed": 812300,
+  "panels": [
+    ["tiny", [4, 6, 8, 19, 35], 1, "abstain"],
+    ["path", [64, 128, 256], 1, 1],
+    ["ring", [64, 128, 256], 1, 1],
+    ["square", [[18,18], [20,24]], 1, 2],
+    ["triangular", [[24,24], [26,30]], 1, 2],
+    ["cubic", [[16,16,16]], 1, 3],
+    ["shortcut", [128,256], 80, "negative"],
+    ["ws", [128,256], 80, "negative"],
+    ["regular", [128,256], 80, "negative"],
+    ["er", [128,256], 80, "negative"],
+    ["swaps", [256,324], 80, "negative"],
+    ["tree", [128,256], 80, "negative"],
+    ["star", [128,256], 1, "negative"],
+    ["clique", [128,256], 1, "negative"],
+    ["barbell", [128,256], 1, "negative"],
+    ["bridge", [128,256], 1, "negative"],
+    ["union", [128,256], 1, "negative"],
+    ["single", [128,256], 80, "diagnostic"]
+  ]
+}
