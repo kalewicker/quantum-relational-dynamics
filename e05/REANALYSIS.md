@@ -1,0 +1,5 @@
+# E05-A01 · Archived data analysis
+
+E05-001 is consumed and incomplete. Both native logs recorded completion, but no controller summary, measurements or serialized kernels survived by the deadline. The cause is unknown. The source inventory was hashed retrospectively at 666d7cd. It cannot establish uninterrupted custody or certify the original resource gate.
+
+Use both complete archives from that commit unchanged. No new trajectories. Before reading outcomes, freeze one separate analysis with the [original manifest](manifest.json) and [protocol](PROTOCOL.md), including all starts, all comparators, audit points, thresholds and failure rules. Only the kernel output directory changes in compute. Allow one analysis process with its own 1800-second limit and original memory preflight. Consume on E05-A01 directory creation. Any missing arm, resource failure or numerical failure blocks interpretation. Retain the process log. A pass supports an exploratory archived-data comparison only. It cannot change E05-001's status or serve as independent replication.

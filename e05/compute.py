@@ -65,7 +65,7 @@ def system():
     return q,p,pi,adjoint.generator(6,masks,h,roots,LCC)
 
 
-def compute(write=False):
+def compute(write=False, destination=OUT):
     limits = dict(M["limits"],norm=1e-9,energy=1e-8,estimate=1.01e-10,reverse=1e-7,
                   integral=1e-9,stationary=1e-10,weighted=1e-8)
     errors = []
@@ -140,10 +140,10 @@ def compute(write=False):
             coarse_matched={k:paired(rough["C3"],r) for k,r in rough.items() if k!="C3"},
             matched={k:paired(rows["C3"],r) for k,r in rows.items() if k!="C3"})
     if write:
-        with (OUT/"kernels.npz").open("xb") as f:
+        with (destination/"kernels.npz").open("xb") as f:
             np.savez_compressed(f,**arrays)
     else:
-        with np.load(OUT/"kernels.npz") as saved:
+        with np.load(destination/"kernels.npz") as saved:
             if set(saved.files)!=set(arrays):
                 raise ValueError("kernel inventory mismatch")
             for name,array in arrays.items():
