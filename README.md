@@ -4,13 +4,21 @@
 
 This project studies quantum evolution on a basis of simple graphs with fixed vertex and edge counts. Its first research question is whether configuration-space flux changes connectivity conditional on the starting graph while preserving the uniform ensemble mean.
 
-## Current status · E07 confirmation design frozen, holdout closed
+## Current status · E07 runner rehearsal passed, holdout closed
+
+[Rehearsal results](e07/rehearsal-results.md) · [Protocol](e07/REHEARSAL.md) · [Checkpoints](e07/E07-R01)
+
+**All 63 six-vertex trajectories matched the E04 archive exactly** across the zero-flux, pure-gauge and π/4 arms. The four-worker batch took 85.80 seconds. This validates the runner on development data. All 130 seven-vertex confirmation cells remain unstarted.
+
+The runner saves each completed start separately. Tests cover worker failure, corrupted or partial output, interrupted checkpoints and timeouts. Inspect saved status with `.venv/bin/python -m e07.rehearsal --inventory` or replay the archive checks with `.venv/bin/python -m e07.rehearsal --verify`. E07-R01 is consumed. Neither command resumes an interrupted batch.
+
+Using the slower primary arm's mean cell time in the original forecast gives **7,101 seconds**, leaving 99 seconds after the allowance. The next step is an end-to-end synthetic timing and memory check that includes per-cell construction, synchronization and audit overhead. The current operator and census size limits remain active. Confirmation still requires a validated seven-vertex backend, a frozen execution registration and explicit approval.
+
+### E07-F01 · Initial feasibility estimate
 
 [Feasibility report](e07/results.md) · [Confirmation protocol](e07/PROTOCOL.md) · [Synthetic timings](e07/E07-F01/record.json)
 
 **The E07 forecast fits the two-hour limit by 101 seconds.** The full comparison requires 65 starting graph types at each of two flux settings. E07-F01 projected 7,099 seconds with four workers and a 25% allowance, and 2.39 GiB of memory against 4 GiB. A 2% increase in the estimate would exceed the time limit. We used combinatorial counts and synthetic ring matrices. No seven-vertex graph or trajectory was generated.
-
-The resource screen is complete. All 130 confirmation cells remain unstarted. Next is a six-vertex rehearsal of the production runner with checkpoint, timeout and audit tests. The existing size guards remain active. Launch requires a validated backend, an execution registration and explicit confirmation approval.
 
 ## E06-001 · Preparation and flux
 

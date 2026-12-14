@@ -60,3 +60,43 @@ class Batch(unittest.TestCase):
         self.assertEqual("".join(launch(i).stdout for i in range(len(starts))),all_cells)
         for i in (-1,len(starts)):
             self.assertNotEqual(launch(i).returncode,0)
+
+    def test_reject_mislabeled_or_nonfinite(self):
+        from e04.analysis import raw
+        with gzip.open(raw("zero"),"rb") as f:
+            lines = [next(f) for _ in range(322)]
+        data = b"".join(lines)
+        validate(data,0)
+        with self.assertRaises(ValueError):
+            validate(data,1)
+        for bad in (data+lines[-1],b"".join(lines[:-1]),b"".join(lines[:-1])+b"5005 40 0 nan 0\n"):
+            with self.assertRaises(ValueError):
+                validate(bad,0)
+
+    def test_failed_wave_and_expired_deadline(self):
+        with self.assertRaises(RuntimeError):
+            stage(self.root,[job("a","raise SystemExit(5)"),job("b"),job("c")],
+                  time.monotonic()+10,2)
+        self.assertEqual(inspect_cell(self.root,"b")["status"],"COMPLETE")
+        self.assertEqual(inspect_cell(self.root,"c")["status"],"UNSTARTED")
+        with self.assertRaises(TimeoutError):
+            stage(self.root,[job("d")],time.monotonic()-1,1)
+        self.assertFalse((self.root/"d").exists())
+
+
+class RehearsalRecord(unittest.TestCase):
+    def test_checkpoints(self):
+        import json
+        from e07.rehearsal import OUT,HERE,KEYS,hashes,checkpoint_inventory,inputs
+        from e07.rehearsal_report import render
+        record = json.loads((OUT/"summary.json").read_text())
+        self.assertEqual(json.loads((OUT/"sha256.json").read_text()),hashes())
+        self.assertEqual(record["inputs"],inputs())
+        self.assertEqual(record["cells"],checkpoint_inventory())
+        self.assertEqual(set(record["cells"]),set(KEYS))
+        self.assertEqual(len(KEYS),63)
+        self.assertEqual(render(),(HERE/"rehearsal-results.md").read_text())
+        if record["status"]=="PASS":
+            for key in KEYS:
+                self.assertEqual(record["cells"][key]["status"],"COMPLETE")
+                validate(gzip.decompress((OUT/key/"raw.gz").read_bytes()),int(key.split("-")[1]))

@@ -1,0 +1,459 @@
+{
+  "status": "PASS",
+  "revision": "e18046e37c90fd3549d0c2a0d7a2b2d0eed4a53a",
+  "inputs": {
+    "sha256.json:E04-001": "c8253f6c34077e1cc57233fd4ea48e5513579d9867de9109e0f12cd7685ec0d6",
+    "sha256.json:E07-F01": "806973069dde33a052dd000cbe22e41702d5c96e2ec9723a98c9af6945bd93a9",
+    "confirmation.json:e07": "47aad4f6a53d1da973452b666523646334f20e97ad44a9a0d8514d54cb9dd2d2",
+    "REHEARSAL.md:e07": "8e14619c5e0f4ce4ea9e6676125d3503ed13b66ee28cfc1104845850a3e4afc2"
+  },
+  "binary": "ae56f710ec5d2222900b10cba3a063d234e830990c7544add0711fee46f5dc4c",
+  "system": "Darwin",
+  "arch": "arm64",
+  "cap": 4294967296,
+  "estimate": 1610612736,
+  "seconds": 85.80373441707343,
+  "cells": {
+    "zero-00": {
+      "key": "zero-00",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "e3bfc003d557f33281b6871fa4d2f4ecaf3796f8ef2175ba7b53768f2688b42a",
+      "seconds": 4.528379583032802
+    },
+    "zero-01": {
+      "key": "zero-01",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "5fdfad53b831ea807ec511871bb09ec1c906a1f38cbfda7f66a0946b72250764",
+      "seconds": 4.5226580419112
+    },
+    "zero-02": {
+      "key": "zero-02",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "2955a9b4afdbd251ede8d32bdde8aecc425f67fecd95aa6c637f52fbe492213d",
+      "seconds": 4.599364791996777
+    },
+    "zero-03": {
+      "key": "zero-03",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "f7c68b3026cd5ae2fa6638559e984b971c1975b4ce60521c84a6d34828e6c1d7",
+      "seconds": 4.599299916066229
+    },
+    "zero-04": {
+      "key": "zero-04",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "d1a3183833f263fdff2b134ed19af6f2d5c974b42937135f841e73ea09e71c7b",
+      "seconds": 4.531820707954466
+    },
+    "zero-05": {
+      "key": "zero-05",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "c689106709f842b6d517473f5b4cf3400813a681153b312e37b7f86880f4ecb1",
+      "seconds": 4.537076041102409
+    },
+    "zero-06": {
+      "key": "zero-06",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "27aad7a87a1ee5d79e76edb424a8a23229340b0c492a51dcb10482faba6b6522",
+      "seconds": 4.525541166076437
+    },
+    "zero-07": {
+      "key": "zero-07",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "c1041e6e03ff2bfcc7e5c7d48052297cdcae4f443402153705b842887cff78b9",
+      "seconds": 4.519466249970719
+    },
+    "zero-08": {
+      "key": "zero-08",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "4439fb14c51be847908521cb23be6359e59af3c677b75ebadfee3d35eb4de299",
+      "seconds": 4.582228499930352
+    },
+    "zero-09": {
+      "key": "zero-09",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "ae1ef65d18274d6772eb6409f5b944a76fe21e925a53df5251694a69c743deaa",
+      "seconds": 4.590038750087842
+    },
+    "zero-10": {
+      "key": "zero-10",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "78d94ffcd9465eae9e95b56fed81c20a7a89addb91f8c8201521e7fd7e20786b",
+      "seconds": 4.545224792091176
+    },
+    "zero-11": {
+      "key": "zero-11",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "f67463e98be25e0bd02c883deb3b5918e06fb668fb10b5c68dd1d9df05320757",
+      "seconds": 4.524098000023514
+    },
+    "zero-12": {
+      "key": "zero-12",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "4680093f86191e427c019d5814c51ac4c073608d936a19a7130e5183d3644bdf",
+      "seconds": 4.56709995912388
+    },
+    "zero-13": {
+      "key": "zero-13",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "e422ac4a0ee5857f932b504d5e0daa274e30140820b38e8d782cea92fe51b351",
+      "seconds": 4.567006499972194
+    },
+    "zero-14": {
+      "key": "zero-14",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "066bbaeeaa5054f75f86967077aa6f29d7654e9949320c58aff9064a59d08ed4",
+      "seconds": 4.612661833176389
+    },
+    "zero-15": {
+      "key": "zero-15",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "3bae011c1ae42974defb9af9945f4e223ab7d53fe4dfe91f150c4707a91b9f1e",
+      "seconds": 4.615754999918863
+    },
+    "zero-16": {
+      "key": "zero-16",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "8c646bcac7ef382f52822cf1d6d908ab5781434ac082d6b582f6b220a431721a",
+      "seconds": 4.521934291115031
+    },
+    "zero-17": {
+      "key": "zero-17",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "b520f72f38dabfd56abba5ec1899e1abe56ce9648371d4e20179d2e0ffbd6464",
+      "seconds": 4.534559958148748
+    },
+    "zero-18": {
+      "key": "zero-18",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "bab156f67107dd148b43583ec90b024b69f0292add2d865042ce255bdbfc84da",
+      "seconds": 4.551936083007604
+    },
+    "zero-19": {
+      "key": "zero-19",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "62be62d4ec3caa95c75c5aa7236b61d78f53c06a8b6a6844b1973fcd71e3b6d0",
+      "seconds": 4.546141040977091
+    },
+    "zero-20": {
+      "key": "zero-20",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "da3cf8819c1a500069109a483ac16da836d4273fdb93b03e280e2409a7b02856",
+      "seconds": 4.506947792135179
+    },
+    "gauge-00": {
+      "key": "gauge-00",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "9b609bdc522c9209990900be8f7bd67311184a2d81901b9a1283674e4aedfec4",
+      "seconds": 4.539304582867771
+    },
+    "gauge-01": {
+      "key": "gauge-01",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "15547d5d0f4d7f6635b01d1ff5ffa425e8c6da70525907cdd2bb5e3a6cce74b7",
+      "seconds": 4.524461916880682
+    },
+    "gauge-02": {
+      "key": "gauge-02",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "92ee5a303cb02a9ec0cea4a66872b93ab4a441bb0d515c150281643d299d4eaa",
+      "seconds": 4.596386749995872
+    },
+    "gauge-03": {
+      "key": "gauge-03",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "671cff4eb3c4608f3e828898bf463e8ade39672c726b8d08d0dee951aa70df84",
+      "seconds": 4.601283833151683
+    },
+    "gauge-04": {
+      "key": "gauge-04",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "ac997b85a3ed5192a599b770b175f493ca8275a5867ceeeb012bf96d41332a88",
+      "seconds": 4.5371440418530256
+    },
+    "gauge-05": {
+      "key": "gauge-05",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "73321e157232f7c8162171d86e1def546601315af7acef082e063ec7aa9e2b1f",
+      "seconds": 4.530142042087391
+    },
+    "gauge-06": {
+      "key": "gauge-06",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "97ac5b7d0c7a531521c91f26992354e5dc4fb00d861d5ff47a02babcb98dd9da",
+      "seconds": 4.512370374985039
+    },
+    "gauge-07": {
+      "key": "gauge-07",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "31765ef53c31d4309f36534c2eb2d0706c9d5a0254f98947918a11decbaf8681",
+      "seconds": 4.5190462078899145
+    },
+    "gauge-08": {
+      "key": "gauge-08",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "a10fa8ea63844c5d8c473f56d35bc657f25ad6925f6b60762f23a8716fb6d9ed",
+      "seconds": 4.58225354203023
+    },
+    "gauge-09": {
+      "key": "gauge-09",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "eb1ee600347c8892d8efcbb5aa27dc16c44ee0b38f22e874867cb0ccb9b629d8",
+      "seconds": 4.563064458779991
+    },
+    "gauge-10": {
+      "key": "gauge-10",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "802575acc8b5f8d0cc966d12b69184adbd0794ec49d96562bcaff4d9a5aeae36",
+      "seconds": 4.5451752920635045
+    },
+    "gauge-11": {
+      "key": "gauge-11",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "9301963ab385563f75cce16d040eca6ace515c64af5c15591ad7e55752f8c66a",
+      "seconds": 4.5329167081508785
+    },
+    "gauge-12": {
+      "key": "gauge-12",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "4d33cacf9cd14e075d861ffb8d3411d54a3c16aec19c6838e2893fdffae1d77a",
+      "seconds": 4.552256042137742
+    },
+    "gauge-13": {
+      "key": "gauge-13",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "efedbc1adf7b8bbae7428d33d09b4fe3ecba23ca22c532eeae9beb7143e402ca",
+      "seconds": 4.5795984589494765
+    },
+    "gauge-14": {
+      "key": "gauge-14",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "8c0e3fca8a63ed4a74e58cb2ed50ec330d2864f72f736e440f9256d57ff43b51",
+      "seconds": 4.607305916957557
+    },
+    "gauge-15": {
+      "key": "gauge-15",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "3530e63028ae892cfe829b337627cb7e721a7c58510e49ac4ef1ecce4799fb21",
+      "seconds": 4.622052874881774
+    },
+    "gauge-16": {
+      "key": "gauge-16",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "1d3bfd8456f18a52c65296a7492a098f6d02261e8f86308ae43a2918265a6e49",
+      "seconds": 4.546979707898572
+    },
+    "gauge-17": {
+      "key": "gauge-17",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "55db2d4af42c13df8d59e03b851f30b54c87414e16359ddbac0331c7eda9cc0e",
+      "seconds": 4.550131750060245
+    },
+    "gauge-18": {
+      "key": "gauge-18",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "308f2e786b2ee5abd0aa59ce373039e586314422c2c045d3b30713bba20e3f7d",
+      "seconds": 4.574599375016987
+    },
+    "gauge-19": {
+      "key": "gauge-19",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "bfbc1a5d8268786d29bae1714d60ea29fc7da9ddb425255fbda1f5ff3ebb2b54",
+      "seconds": 4.5226915827952325
+    },
+    "gauge-20": {
+      "key": "gauge-20",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "9d238fb988dd25d87561248d5a04e1a337dc0e96d94746028a0ac1c59fdc1dbe",
+      "seconds": 4.427348250057548
+    },
+    "quarter-00": {
+      "key": "quarter-00",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "46cdef4f6e83350eec5d0dedf3b0c8cd06dcbf6db3e3ddc85e293d16d09d46c1",
+      "seconds": 4.597911708988249
+    },
+    "quarter-01": {
+      "key": "quarter-01",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "81cab81b236fb8c2fc5499d1895bf41d71013e67f7930c67b78eccd313bb22a6",
+      "seconds": 4.575752459000796
+    },
+    "quarter-02": {
+      "key": "quarter-02",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "d40cfa2abc38a420eee237b4d57112a626697e2d244919d731b08917b6d15f9d",
+      "seconds": 4.543207749957219
+    },
+    "quarter-03": {
+      "key": "quarter-03",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "7baed55b9781041a06577af4f8fa831425e7b5f8206c937ffaf85b2c50b117ac",
+      "seconds": 4.553005291847512
+    },
+    "quarter-04": {
+      "key": "quarter-04",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "e31b5a21c315ec54f5a55bfaf22683218d08377c6733d8d478282142ea0a82f9",
+      "seconds": 4.563660250045359
+    },
+    "quarter-05": {
+      "key": "quarter-05",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "c2774178ecfa5fde74bef3144425d7d1d7b1ef6be7267987641901851cab3b44",
+      "seconds": 4.584715540986508
+    },
+    "quarter-06": {
+      "key": "quarter-06",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "929189e588f4b70e37b1e6d052aaa65ef9460eb8083ae22b5a6731750a03e1d8",
+      "seconds": 4.601376750040799
+    },
+    "quarter-07": {
+      "key": "quarter-07",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "3e5f27f349eadcf6c2767796d2cb794103156dd9b038f12554d7d78b2dceaad7",
+      "seconds": 4.510099624982104
+    },
+    "quarter-08": {
+      "key": "quarter-08",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "f27d502b372c654356d6d2b45b532f33cbf92984fd5b5c87d5432170be14a169",
+      "seconds": 4.592001541983336
+    },
+    "quarter-09": {
+      "key": "quarter-09",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "94365e10fcb1ae3af0863f1244659421b8e5cde2b1b5771213ce74b7937f45e2",
+      "seconds": 4.597646707901731
+    },
+    "quarter-10": {
+      "key": "quarter-10",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "6c5a925da8ba262081ebd7bd50935c4e6531d3032181636c49a57f59fbc3de85",
+      "seconds": 4.550693833036348
+    },
+    "quarter-11": {
+      "key": "quarter-11",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "8c70a34c514439e827cdfdf2b9c892936d0c63f564bb7c10d5b33888e15db51a",
+      "seconds": 4.55284908413887
+    },
+    "quarter-12": {
+      "key": "quarter-12",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "532c7d15377384a33502f54dd6b2dad04f9d8ef79ecbbcc9dd006eac6be78840",
+      "seconds": 4.667276709107682
+    },
+    "quarter-13": {
+      "key": "quarter-13",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "533173055494b0f2d184d4d8499d5b6adc7ccbf3bb43c4c25b1c1d95d6167728",
+      "seconds": 4.648315291851759
+    },
+    "quarter-14": {
+      "key": "quarter-14",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "479034982bbbb5ee86c541f8e134e4a9e527d50fb11da47a6cf505d55267f5ae",
+      "seconds": 4.645291917026043
+    },
+    "quarter-15": {
+      "key": "quarter-15",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "ce68fba4c9d8dde3678246daf9911d8d2ebaa932e8ce27314b2a398839e81d4e",
+      "seconds": 4.660602249903604
+    },
+    "quarter-16": {
+      "key": "quarter-16",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "eaef55c0d697155027bd537358da6a2ac7ea89bed1ca56317947886e316fa6fc",
+      "seconds": 4.595654874807224
+    },
+    "quarter-17": {
+      "key": "quarter-17",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "067d15228e90a078391071f0335d2b16a70555bdc1e062efc9480a4fb851e369",
+      "seconds": 4.609962500166148
+    },
+    "quarter-18": {
+      "key": "quarter-18",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "2fac83e775209d7915d96fdd1cbcc7035c44d8f4ba850d42423d96fdf0789c92",
+      "seconds": 4.56373208318837
+    },
+    "quarter-19": {
+      "key": "quarter-19",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "abb885c8c308bf9118497b789b67f66295d713a798657476ee4394556bd685be",
+      "seconds": 4.563842708012089
+    },
+    "quarter-20": {
+      "key": "quarter-20",
+      "status": "COMPLETE",
+      "reason": "",
+      "sha256": "8d3de9be3da2a988744f1ad56e9ee92c03539f8a7ee066b3d0d4ca59afb882f1",
+      "seconds": 4.3466972501482815
+    }
+  }
+}
