@@ -4,7 +4,19 @@
 
 This project studies quantum evolution on a basis of simple graphs with fixed vertex and edge counts. Its first research question is whether configuration-space flux changes connectivity conditional on the starting graph while preserving the uniform ensemble mean.
 
-## Current status · M5 in progress, E05 comparison blocked
+## Current status · M5 in progress, E05-A02 exploratory analysis complete
+
+[Corrected analysis registration](e05/A02.md) · [Results and all 21 starts](e05/corrected-results.md) · [Checksummed record](e05/E05-A02)
+
+**Dephasing nearly erased the differences between starting graph types.** With six vertices and six edges, we compared coherent zero-flux evolution with graph-basis dephasing at γ = 1. The time-averaged largest-component fraction over times 10–20 changed by **1.454 percentage points RMS** across starts, above the 0.1-point pilot threshold. Weighting by label counts, the spread across starts fell from 1.454 to 0.00055 percentage points. The uniform mean stayed at 95.105%.
+
+For two disjoint triangles the average rose from 85.046% to 95.106%. For the six-cycle it fell from 97.058% to 95.106%. At earlier times, matching the probability of being outside the starting graph type gave much smaller differences of 0.0016 and 0.0094 points RMS at 25% and 50% respectively. All 21 starts reached both targets. This early comparison cannot isolate the cause of the later change. The experiment tested dephasing at zero flux only, so it leaves open whether dephasing suppresses the E04 flux effect.
+
+We froze A02 at `8355d8c` after synthetic tests of the corrected population check. It reproduced A01’s per-start averages exactly and matched the saved kernels within 1e-11. This is an exploratory result from existing data. It provides no independent replication. Run `.venv/bin/python -m e05.corrected --verify` to replay A02.
+
+Next is E06, comparing ground-state preparation with real-time dynamics under the E04 settings and a zero-potential control. E06 has not started. The seven-vertex holdout remains closed.
+
+### Earlier E05 records
 
 [Analysis registration](e05/REANALYSIS.md) · [Report](e05/results.md) · [Analysis record](e05/E05-A01) · [Original archive](e05/E05-001)
 
@@ -12,7 +24,7 @@ This project studies quantum evolution on a basis of simple graphs with fixed ve
 
 **E05-A01 failed its automated checks.** The checker compared the population mean itself against the 1e-8 tolerance as well as testing its distance from 136/143. This flagged all three dephasing strengths. A read-only diagnostic found deviations below 2e-14 in all three cases. The registered failure stands. We cannot draw a conclusion about dephasing from this run.
 
-The next step is to test a corrected decision path on synthetic inputs before registering any further analysis. Both existing registrations are consumed. Run `.venv/bin/python -m e05.reanalysis --verify` to check the archives and replay the analysis in the locked environment. E06 has not started. The seven-vertex holdout remains closed.
+All three E05 registrations are consumed. Run `.venv/bin/python -m e05.reanalysis --verify` to reproduce the A01 failure.
 
 ## E04-001 · Phase sensitivity
 

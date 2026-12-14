@@ -14,11 +14,21 @@ def pp(value):
     return "—" if value is None else f"{100*value:.6f}"
 
 
-def render(r):
-    rows = [f"# E05-A01 · {r['status']}","",
-            "[Registration](REANALYSIS.md) · [Protocol](PROTOCOL.md) · [Manifest](manifest.json) · "
-            "[Numerical record](E05-A01/summary.json) · [Stored kernels](E05-A01/kernels.npz)",""]
+def render(r, *, corrected=False):
+    name = "E05-A02" if corrected else "E05-A01"
+    protocol = "A02.md" if corrected else "REANALYSIS.md"
+    rows = [f"# {name} · {r['status']}","",
+            f"[Registration]({protocol}) · [Protocol](PROTOCOL.md) · [Manifest](manifest.json) · "
+            f"[Numerical record]({name}/summary.json) · [Stored kernels](E05-A01/kernels.npz)",""]
     rows += ["Exploratory analysis of [E05-001](E05-001), which remains incomplete. No new trajectories.",""]
+    if corrected:
+        rows += ["[E05-A01](results.md) failed because its checker also applied the residual limit "
+                 "to the raw population mean. This reanalysis uses the same public data. "
+                 "Its decision cannot independently confirm the effect.",""]
+        if r["status"]=="PASS":
+            residual = max(r["arms"][k]["weighted_residual"] for k in ("g0.1","g1","g10"))
+            rows += [f"The largest absolute deviation from 136/143 was {residual:.3g} "
+                     "across the three dephasing strengths. The limit was 1e-8.",""]
     if r["status"]=="NUMERICAL_FAIL" and [e[:2] for e in r["errors"]]==[
             [k,"weighted"] for k in ("g0.1","g1","g10")]:
         rows += ["**The scientific comparison is blocked.** All three failures came from the "
@@ -120,4 +130,8 @@ def render(r):
 
 
 if __name__=="__main__":
-    (HERE/"results.md").write_text(render(json.loads((OUT/"summary.json").read_text())))
+    from .corrected import DEST
+    for folder,path in [(OUT,"results.md"),(DEST,"corrected-results.md")]:
+        if (folder/"summary.json").exists():
+            record = json.loads((folder/"summary.json").read_text())
+            (HERE/path).write_text(render(record,corrected=folder==DEST))
