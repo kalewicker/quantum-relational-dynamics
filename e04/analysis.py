@@ -49,11 +49,11 @@ def directional(mass):
     return grids,float(abs(forward-backward).max())
 
 
-def evaluate(names):
+def evaluate(names, *, source=raw):
     i,model = audit_model()
     arms,errors,masses = {},{},{}
     for name in names:
-        with gzip.open(raw(name),"rt") as f:
+        with gzip.open(source(name),"rt") as f:
             data,checks = parse(f,21)
         arm = summarize(STARTS,data,checks,6)
         mass = data[:,:,3:]

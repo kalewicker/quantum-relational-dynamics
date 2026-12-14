@@ -48,12 +48,16 @@ int main(int argc, char** argv) try {
         || n<4 || n>6 || count<0 || count>21) throw std::invalid_argument("census header");
     const std::string_view mode = argc==1 ? "" : argv[1];
     if (argc!=1) {
-        if (argc!=2 || (mode!="--potential" && mode!="--phase" && mode!="--inspect-phase" && mode!="--fine") ||
+        if (argc!=2 || (mode!="--potential" && mode!="--phase" && mode!="--inspect-phase" && mode!="--fine" && mode!="--cell") ||
             !(std::cin>>model.degree>>model.triangle>>model.square))
             throw std::invalid_argument("expected potential and three coefficients");
         if (mode!="--potential" && !(std::cin>>model.eta>>model.gauge))
             throw std::invalid_argument("expected flux and gauge coefficients");
     }
+    // A single start still uses the full destination partition.
+    int selected = -1;
+    if (mode=="--cell" && (!(std::cin>>selected) || selected<0 || selected>=count))
+        throw std::invalid_argument("invalid cell index");
     const int refinement = mode=="--fine" ? 16 : 1;
     Sector sector(n,n);
     Hamiltonian h(sector,model);
@@ -85,6 +89,7 @@ int main(int argc, char** argv) try {
         if (!(std::cin>>mask)) throw std::invalid_argument("missing representative");
         auto root=sector.rank(mask);
         if (labels[root]!=id) throw std::invalid_argument("wrong orbit");
+        if (selected>=0 && id!=selected) continue;
         State x(h.size());
         const auto initial=std::polar(1., model.gauge*sector.features(mask).triangles);
         x[root]=initial;
