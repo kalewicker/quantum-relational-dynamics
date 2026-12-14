@@ -4,7 +4,19 @@
 
 This project studies quantum evolution on a basis of simple graphs with fixed vertex and edge counts. Its first research question is whether configuration-space flux changes connectivity conditional on the starting graph while preserving the uniform ensemble mean.
 
-## Current status · M5 in progress, E05-A02 exploratory analysis complete
+## Current status · M5 in progress, E06-001 complete
+
+[Preparation protocol](e06/PROTOCOL.md) · [Ground-state distributions and checks](e06/results.md) · [Checksummed record](e06/E06-001)
+
+**Flux changed connectivity in the ground state.** In the six-vertex pilot with the E04 potential, increasing the flux coefficient from zero to π/4 raised the expected fraction of vertices in the largest component from 95.678% to 96.854%. The signed change of **+1.176 percentage points** exceeded the 0.1-point pilot threshold. The probability of a fully connected graph rose from 76.769% to 82.480%. With the potential removed, the largest-component change was +0.691 points.
+
+The dynamics baseline was a uniform incoherent mixture of the 5,005 labeled graphs. Its mean stays at 95.105% under either unitary by construction. E06 assumes a separate ground-state preparation for each Hamiltonian. It does not show that the system evolves into those states. E04 measured a different quantity, the variation of the flux response across individual starting graphs.
+
+All four ground states were nondegenerate. Full-space Lanczos agreed with two symmetry decompositions on the lowest energies. The largest eigenpair residual was 5.51e-13. Registration `f027732` is consumed. Run `.venv/bin/python -m e06.run --verify` to replay the pilot.
+
+Next is the E07 feasibility assessment and confirmation protocol for the fixed E04 comparison. The seven-vertex holdout remains closed.
+
+## E05-A02 · Exploratory dephasing analysis
 
 [Corrected analysis registration](e05/A02.md) · [Results and all 21 starts](e05/corrected-results.md) · [Checksummed record](e05/E05-A02)
 
@@ -13,8 +25,6 @@ This project studies quantum evolution on a basis of simple graphs with fixed ve
 For two disjoint triangles the average rose from 85.046% to 95.106%. For the six-cycle it fell from 97.058% to 95.106%. At earlier times, matching the probability of being outside the starting graph type gave much smaller differences of 0.0016 and 0.0094 points RMS at 25% and 50% respectively. All 21 starts reached both targets. This early comparison cannot isolate the cause of the later change. The experiment tested dephasing at zero flux only, so it leaves open whether dephasing suppresses the E04 flux effect.
 
 We froze A02 at `8355d8c` after synthetic tests of the corrected population check. It reproduced A01’s per-start averages exactly and matched the saved kernels within 1e-11. This is an exploratory result from existing data. It provides no independent replication. Run `.venv/bin/python -m e05.corrected --verify` to replay A02.
-
-Next is E06, comparing ground-state preparation with real-time dynamics under the E04 settings and a zero-potential control. E06 has not started. The seven-vertex holdout remains closed.
 
 ### Earlier E05 records
 

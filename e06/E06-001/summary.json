@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "inputs": {
+    "parent": "c8253f6c34077e1cc57233fd4ea48e5513579d9867de9109e0f12cd7685ec0d6",
+    "protocol": "689cf12215de869d3a05348850a2dfd970182bfe63602c67e7001eeae099fbb3"
+  },
+  "cap_bytes": 4294967296,
+  "estimate_bytes": 2147483648,
+  "revision": "f02773267eab74d19225e75778a30cd75a5cb159",
+  "binary": "ecc1c2085108986887c13678936df67954624e2aecb3c1188b823302999885db",
+  "python": "3.12.13",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "system": "Darwin",
+  "arch": "arm64",
+  "contrast": {
+    "delta": 0.011761703487214503,
+    "interval": [
+      0.011761603487214504,
+      0.011761803487214503
+    ],
+    "null_flux_delta": 0.006912418246110774,
+    "decision": "above"
+  },
+  "arms": {
+    "null": "COMPLETE",
+    "null_flux": "COMPLETE",
+    "zero": "COMPLETE",
+    "quarter": "COMPLETE"
+  },
+  "seconds": 16.079038667026907,
+  "max_child_rss": 308674560
+}

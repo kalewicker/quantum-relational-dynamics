@@ -47,3 +47,38 @@ class Ground(unittest.TestCase):
         del r["null_flux"]
         with self.assertRaises(ArithmeticError):
             decide(r)
+
+
+class GroundArchive(unittest.TestCase):
+    def test_record(self):
+        import json
+        import math
+        from e06.run import ARMS,HERE,OUT,hashes,sources
+        from e06.report import render
+        from e03.analysis import STARTS
+        self.assertEqual(hashes(),json.loads((OUT/"sha256.json").read_text()))
+        s = json.loads((OUT/"summary.json").read_text())
+        self.assertEqual(s["inputs"],sources())
+        self.assertEqual(s["arms"],dict.fromkeys(ARMS,"COMPLETE"))
+        self.assertEqual(s["status"],"PASS")
+        self.assertEqual(render(),(HERE/"results.md").read_text())
+        means = {}
+        for k in ARMS:
+            a = json.loads((OUT/(k+".json")).read_text())
+            pairs = list(zip(STARTS,a["mass"],strict=True))
+            self.assertAlmostEqual(math.fsum(a["mass"]),1,places=10)
+            self.assertGreaterEqual(min(a["mass"]),0)
+            means[k] = math.fsum(m*g["largest"] for g,m in pairs)/6
+            self.assertAlmostEqual(means[k],a["mean"],places=12)
+            self.assertAlmostEqual(sum(m for g,m in pairs if g["largest"]==6),a["connected"],places=12)
+            self.assertAlmostEqual(a["dynamics"]["mean"],136/143,places=12)
+            for key in ("primary","alternate"):
+                p = a[key]
+                self.assertEqual(sum(b["size"] for b in p["blocks"]),5005)
+                d = sorted(e for b in p["blocks"] for e in b["energies"])
+                self.assertEqual(p["rank"],sum(x-d[0]<=1e-9 for x in d))
+                self.assertAlmostEqual(p["gap"],d[p["rank"]]-d[0],places=11)
+                self.assertAlmostEqual(d[0],a["lanczos"]["energy"],delta=1e-9)
+        self.assertAlmostEqual(means["null"],136/143,places=10)
+        self.assertAlmostEqual(s["contrast"]["delta"],means["quarter"]-means["zero"],places=12)
+        self.assertAlmostEqual(s["contrast"]["null_flux_delta"],means["null_flux"]-means["null"],places=12)
