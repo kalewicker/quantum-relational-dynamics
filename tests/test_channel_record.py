@@ -75,3 +75,25 @@ class ChannelArchive(unittest.TestCase):
                 indices = [i for i in range(21) if ref[i] and arm[i]]
                 self.assertEqual(indices,item["indices"])
                 self.assertAlmostEqual(item["coverage"],sum(W[indices]))
+
+    def test_population_failure_diagnosis(self):
+        from e05.diagnosis import population_check
+        r = json.loads((OUT/"summary.json").read_text())
+        self.assertEqual(r["status"],"NUMERICAL_FAIL")
+        self.assertEqual(r["contrasts"],{})
+        self.assertEqual(r["errors"],[[k,"weighted",r["arms"][k]["weighted"]]
+                                     for k in ("g0.1","g1","g10")])
+        for key,_,flagged in r["errors"]:
+            observed,error,ok = population_check(r["means"][key])
+            self.assertGreater(flagged,1e-8)
+            self.assertAlmostEqual(flagged,observed,delta=1e-15)
+            self.assertLess(error,2e-14)
+            self.assertTrue(ok)
+
+    def test_population_residual(self):
+        from e05.diagnosis import population_check
+        for shift,expected in [(0,True),(5e-9,True),(-2e-8,False),(2e-8,False)]:
+            self.assertEqual(population_check(LCC+shift)[2],expected)
+        for invalid in (LCC[:-1],LCC*np.nan):
+            with self.assertRaises(ValueError):
+                population_check(invalid)

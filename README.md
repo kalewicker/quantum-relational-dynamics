@@ -4,7 +4,17 @@
 
 This project studies quantum evolution on a basis of simple graphs with fixed vertex and edge counts. Its first research question is whether configuration-space flux changes connectivity conditional on the starting graph while preserving the uniform ensemble mean.
 
-## Current status · M5 in progress, E04-001 complete
+## Current status · M5 in progress, E05 comparison blocked
+
+[Analysis registration](e05/REANALYSIS.md) · [Report](e05/results.md) · [Analysis record](e05/E05-A01) · [Original archive](e05/E05-001)
+
+**E05-001 remains incomplete.** Both native workers recorded 21 completed starts. The controller left no final record by its deadline. The cause is unknown. We inventoried the surviving files afterward and registered E05-A01 at `d41443d` to analyze those same 42 trajectories under the original numerical gates. This separate analysis has its own time budget and cannot certify the original run.
+
+**E05-A01 failed its automated checks.** The checker compared the population mean itself against the 1e-8 tolerance as well as testing its distance from 136/143. This flagged all three dephasing strengths. A read-only diagnostic found deviations below 2e-14 in all three cases. The registered failure stands. We cannot draw a conclusion about dephasing from this run.
+
+The next step is to test a corrected decision path on synthetic inputs before registering any further analysis. Both existing registrations are consumed. Run `.venv/bin/python -m e05.reanalysis --verify` to check the archives and replay the analysis in the locked environment. E06 has not started. The seven-vertex holdout remains closed.
+
+## E04-001 · Phase sensitivity
 
 [Protocol](e04/PROTOCOL.md) · [All signed changes, controls and numerical checks](e04/results.md) · [Checksummed records](e04/E04-001)
 
@@ -14,7 +24,7 @@ The secondary connectivity measure helps explain the cancellation. Over times 10
 
 All 105 new trajectories and the 21 archived E03 L-gridzm controls passed the frozen checks. Diagonal energies, transition magnitudes and the first two energy moments of every basis start matched. A nontrivial loop verified the intervention. Pure rephasing reproduced integrated fractions within 3.6e-14. A separate dense implementation checked the two-triangle start in every arm. The six-vertex result establishes phase sensitivity for this Hamiltonian. Both primary arms are coherent, so this comparison alone cannot establish a need for coherence or the emergence of spatial geometry.
 
-The registration was frozen at `4bb393c` and is consumed. Use `.venv/bin/python -m e04.run --verify` to check hashes and reconstruct the measurements. **Next is the E05 dephasing and classical comparison pilot.** Freeze the sampling budget, activity matching and treatment of missing overlap before execution. No E05–E08 runs have started. The seven-vertex holdout remains closed.
+The registration was frozen at `4bb393c` and is consumed. Use `.venv/bin/python -m e04.run --verify` to check hashes and reconstruct the measurements.
 
 ## E03-001 · Structural biases
 

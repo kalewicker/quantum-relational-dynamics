@@ -3,6 +3,7 @@ import json
 import numpy as np
 
 from e03.analysis import STARTS, W
+from .diagnosis import population_check
 from .reanalysis import HERE, DEST as OUT
 
 LABELS = {"C1":"Symmetric rates","C2":"Metropolis","C3":"Coherent, zero flux",
@@ -18,6 +19,26 @@ def render(r):
             "[Registration](REANALYSIS.md) · [Protocol](PROTOCOL.md) · [Manifest](manifest.json) · "
             "[Numerical record](E05-A01/summary.json) · [Stored kernels](E05-A01/kernels.npz)",""]
     rows += ["Exploratory analysis of [E05-001](E05-001), which remains incomplete. No new trajectories.",""]
+    if r["status"]=="NUMERICAL_FAIL" and [e[:2] for e in r["errors"]]==[
+            [k,"weighted"] for k in ("g0.1","g1","g10")]:
+        rows += ["**The scientific comparison is blocked.** All three failures came from the "
+                 "population check. No primary or secondary contrast was released.","",
+                 "## Post-run diagnosis","",
+                 "In [compute.py](compute.py), `gate(label,a)` compared the raw weighted mean "
+                 "with 1e-8. The subsequent call also tested the absolute deviation from 136/143 "
+                 "as specified, but the first call had already recorded a failure.","",
+                 "The last two columns independently recompute the mean from the 21 stored "
+                 "start averages and integer labeling counts, then take the absolute deviation. "
+                 "All values are fractions.","",
+                 "| Arm | Value flagged | Recomputed mean | Absolute deviation |",
+                 "|---|---:|---:|---:|"]
+        for key,_,value in r["errors"]:
+            observed,error,_ = population_check(r["means"][key])
+            rows.append(f"| {LABELS[key]} | {value:.16f} | {observed:.16f} | {error:.3g} |")
+        rows += ["","The diagnostic leaves the archived decision unchanged. A future registration "
+                 "should give the residual a distinct field name and test the complete decision "
+                 "path on synthetic inputs before evaluating data.",""]
+        return "\n".join(rows)
     if r["status"]!="PASS":
         return "\n".join(rows+["Interpretation blocked. Registered checks failed.","",
                               "~~~",json.dumps(r.get("errors",r.get("reason")),indent=2),"~~~",""])
