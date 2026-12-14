@@ -35,3 +35,8 @@ set_property(TEST oracle APPEND PROPERTY ENVIRONMENT "QRD_CENSUS=$<TARGET_FILE:q
 add_executable(qrd-scale src/scale_fixture.cpp)
 target_compile_features(qrd-scale PRIVATE cxx_std_20)
 target_link_libraries(qrd-scale PRIVATE LAPACK::LAPACK)
+
+add_executable(qrd-wave src/wave_fixture.cpp)
+target_compile_features(qrd-wave PRIVATE cxx_std_20)
+target_link_libraries(qrd-wave PRIVATE LAPACK::LAPACK)
+set_property(TEST oracle APPEND PROPERTY ENVIRONMENT "QRD_WAVE=$<TARGET_FILE:qrd-wave>")
