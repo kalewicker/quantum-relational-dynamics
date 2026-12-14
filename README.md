@@ -12,7 +12,7 @@ This project studies quantum evolution on a basis of simple graphs with fixed ve
 
 The dynamics baseline was a uniform incoherent mixture of the 5,005 labeled graphs. Its mean stays at 95.105% under either unitary by construction. E06 assumes a separate ground-state preparation for each Hamiltonian. It does not show that the system evolves into those states. E04 measured a different quantity, the variation of the flux response across individual starting graphs.
 
-All four ground states were nondegenerate. Full-space Lanczos agreed with two symmetry decompositions on the lowest energies. The largest eigenpair residual was 5.51e-13. Registration `f027732` is consumed. Run `.venv/bin/python -m e06.run --verify` to replay the pilot.
+All four ground states were nondegenerate. Full-space Lanczos agreed with two symmetry decompositions on the lowest energies. The largest eigenpair residual was 5.11e-13. Registration `f027732` is consumed. Run `.venv/bin/python -m e06.run --verify` to replay the pilot.
 
 Next is the E07 feasibility assessment and confirmation protocol for the fixed E04 comparison. The seven-vertex holdout remains closed.
 
