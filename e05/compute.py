@@ -65,9 +65,12 @@ def system():
     return q,p,pi,adjoint.generator(6,masks,h,roots,LCC)
 
 
-def compute(write=False, destination=OUT):
+def compute(write=False, destination=OUT, *, corrected=False):
     limits = dict(M["limits"],norm=1e-9,energy=1e-8,estimate=1.01e-10,reverse=1e-7,
-                  integral=1e-9,stationary=1e-10,weighted=1e-8)
+                  integral=1e-9,stationary=1e-10,weighted_residual=1e-8)
+    if not corrected:
+        # Preserve the original E05-001/A01 raw-mean check for replay.
+        limits["weighted"] = limits.pop("weighted_residual")
     errors = []
     def gate(key,metrics):
         for k,x in metrics.items():
@@ -117,11 +120,15 @@ def compute(write=False, destination=OUT):
             levels = [dephased(zero[::R//r],1/r,gamma) for r in M["resolutions"]]
             a = summary(levels)
             arms[label]=a
+            residual = abs(a["weighted"]-136/143)
+            if corrected:
+                a["weighted_residual"] = residual
             gate(label,a)
             gate(label,a["errors"])
             for diag in a["levels"]:
                 gate(label,diag)
-            gate(label,dict(weighted=abs(a["weighted"]-136/143)))
+            if not corrected:
+                gate(label,dict(weighted=residual))
             arrays[label]=extrapolate([x[::2**i] for i,x in enumerate(levels)])
             means[label]=np.array(a["mean"])
             # Preserve finest positive split kernels for the first-crossing sensitivity.
