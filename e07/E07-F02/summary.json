@@ -1,0 +1,26 @@
+{
+  "status": "RESOURCE_LIMIT",
+  "inputs": {
+    "WAVE.md": "5351a917ff3a9a1d26e6b0dfd36562b7a374c9eb67352863a5d45927dcd99121",
+    "confirmation.json": "47aad4f6a53d1da973452b666523646334f20e97ad44a9a0d8514d54cb9dd2d2",
+    "E07-F01/sha256.json": "806973069dde33a052dd000cbe22e41702d5c96e2ec9723a98c9af6945bd93a9",
+    "E07-R01/sha256.json": "11cd0b3e770fac35a244723a24994135dbdffc0ee0111abdfa0e9923d5cf4343"
+  },
+  "binary": "95580a7e6dc8cdd753cdfec97bf16e3223a2a202e7196c30c84acf54fe3f0dd9",
+  "system": "Darwin",
+  "arch": "arm64",
+  "revision": "78e7f35c780af756ecf3e14ca8b355579720b2c3",
+  "cap": 4294967296,
+  "estimate": 2564231168,
+  "execution": "PASS",
+  "seconds": 275.3242652078625,
+  "rss": 29048832,
+  "projected_seconds": 11357.125939824327,
+  "peak_sum_bytes": 2619539456,
+  "cells": {
+    "ring-0-0": "COMPLETE",
+    "ring-0-1": "COMPLETE",
+    "ring-1-0": "COMPLETE",
+    "ring-1-1": "COMPLETE"
+  }
+}

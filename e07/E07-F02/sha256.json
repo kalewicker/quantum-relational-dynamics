@@ -1,0 +1,13 @@
+{
+  "summary.json": "0b0be0e668ed689792d9f01bca259e7c85a29ebaa883fff01e1384da6c01079e",
+  "audit.json": "719f55d2c6d5a1653e96c355ffa20d0a0fe8bd51a0d9275d3061874fb5026fd3",
+  "run.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "ring-1-1/raw.gz": "66685a3ce65c81cdf00a503defcbe318d73ec21917a79b76a218adb32b343e04",
+  "ring-1-1/result.json": "57d6b355632cfc82b4b9ab57621a1de14ba57c7831739206f34933fe45cf0383",
+  "ring-1-0/raw.gz": "0ae4d960ffcc40f342fff0c12e0284540cbacb0c3daec366cfbc57fc58386c13",
+  "ring-1-0/result.json": "0ea8f74e231d9c10b6827f7664fb2073eb618b37c26434dd2bc1a7ba37403aed",
+  "ring-0-1/raw.gz": "2a1a33484fbcc45f8f28953d9b9bba41294b4466c6c97c934ccd95d49fd9efac",
+  "ring-0-1/result.json": "38fc62be4fdd8754f4b01e2a7bb09e316b7b52274ed1afb2911de4b4b1b9583e",
+  "ring-0-0/raw.gz": "b1c8f64472330728c0ec09e386cfe3741584da8d8e72de7507aafa8f529bafaf",
+  "ring-0-0/result.json": "6b52cd0a546adca1d5c662fc63c188912f416975ffc32df853a80dd7c6e16261"
+}

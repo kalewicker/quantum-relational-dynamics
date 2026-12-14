@@ -4,7 +4,17 @@
 
 This project studies quantum evolution on a basis of simple graphs with fixed vertex and edge counts. Its first research question is whether configuration-space flux changes connectivity conditional on the starting graph while preserving the uniform ensemble mean.
 
-## Current status · E07 runner rehearsal passed, holdout closed
+## Current status · E07 blocked by projected runtime
+
+[Full-wave report](e07/wave-results.md) · [Registration](e07/WAVE.md) · [Synthetic records](e07/E07-F02)
+
+**The end-to-end synthetic wave took 275.32 seconds against a 174.55-second target.** All four workers completed and passed their numerical checks. Scaling the measured wave to 33 waves with the registered allowance gives 11,357 seconds (3.15 hours), exceeding the two-hour confirmation budget. The sum of process memory peaks was 2,498 MiB against 4,096 MiB. E07-F02 is consumed with status `RESOURCE_LIMIT`. Replay the decision with `.venv/bin/python -m e07.wave --verify`.
+
+The slow pair needed 80 forward and 64 reverse steps, twice the counts of the faster pair. This occurred on synthetic matrices. The actual seven-vertex runtime and scientific response remain unknown. All 130 confirmation cells remain unstarted and the holdout is closed.
+
+Next is a development-only test of whether reducing the work per trajectory can meet the fixed budget. A candidate is grouping states by permutations that preserve each individual starting graph. Validate the full dynamics and numerical checks against the six-vertex archive before considering a new resource screen. Confirmation still requires a validated backend, a frozen execution registration and explicit approval.
+
+### E07-R01 · Runner rehearsal
 
 [Rehearsal results](e07/rehearsal-results.md) · [Protocol](e07/REHEARSAL.md) · [Checkpoints](e07/E07-R01)
 
@@ -12,7 +22,7 @@ This project studies quantum evolution on a basis of simple graphs with fixed ve
 
 The runner saves each completed start separately. Tests cover worker failure, corrupted or partial output, interrupted checkpoints and timeouts. Inspect saved status with `.venv/bin/python -m e07.rehearsal --inventory` or replay the archive checks with `.venv/bin/python -m e07.rehearsal --verify`. E07-R01 is consumed. Neither command resumes an interrupted batch.
 
-Using the slower primary arm's mean cell time in the original forecast gives **7,101 seconds**, leaving 99 seconds after the allowance. The next step is an end-to-end synthetic timing and memory check that includes per-cell construction, synchronization and audit overhead. The current operator and census size limits remain active. Confirmation still requires a validated seven-vertex backend, a frozen execution registration and explicit approval.
+Using the slower primary arm's mean cell time in the original forecast gives **7,101 seconds**, leaving 99 seconds after the allowance. The subsequent F02 benchmark directly tested a full synthetic wave. The current operator and census size limits remain active.
 
 ### E07-F01 · Initial feasibility estimate
 
