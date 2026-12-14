@@ -31,3 +31,7 @@ add_executable(qrd-census src/census.cpp)
 target_compile_features(qrd-census PRIVATE cxx_std_20)
 target_link_libraries(qrd-census PRIVATE LAPACK::LAPACK)
 set_property(TEST oracle APPEND PROPERTY ENVIRONMENT "QRD_CENSUS=$<TARGET_FILE:qrd-census>")
+
+add_executable(qrd-scale src/scale_fixture.cpp)
+target_compile_features(qrd-scale PRIVATE cxx_std_20)
+target_link_libraries(qrd-scale PRIVATE LAPACK::LAPACK)

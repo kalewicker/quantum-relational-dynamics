@@ -1,0 +1,10 @@
+{
+  "sector":[7,7], "dimension":116280, "starts":65, "cells":130,
+  "weights":[1,0.5,0], "kinetic":"L", "degree_target":2,
+  "potential":[0.5,0,-0.5], "eta_over_pi":[0,0.25], "gauge":0,
+  "time":[0,20], "window":[10,20], "samples":[81,161,321],
+  "krylov":40, "estimate":1.01e-10, "norm":1e-9, "energy":1e-8,
+  "reverse":1e-7, "quadrature":0.001, "population":1e-9, "signed":2e-9,
+  "threshold":0.001, "allowance":1e-7,
+  "seconds":7200, "memory_mib":4096, "workers":4
+}
