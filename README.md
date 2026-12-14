@@ -4,7 +4,15 @@
 
 This project studies quantum evolution on a basis of simple graphs with fixed vertex and edge counts. Its first research question is whether configuration-space flux changes connectivity conditional on the starting graph while preserving the uniform ensemble mean.
 
-## Current status · M5 in progress, E06-001 complete
+## Current status · E07 confirmation design frozen, holdout closed
+
+[Feasibility report](e07/results.md) · [Confirmation protocol](e07/PROTOCOL.md) · [Synthetic timings](e07/E07-F01/record.json)
+
+**The E07 forecast fits the two-hour limit by 101 seconds.** The full comparison requires 65 starting graph types at each of two flux settings. E07-F01 projected 7,099 seconds with four workers and a 25% allowance, and 2.39 GiB of memory against 4 GiB. A 2% increase in the estimate would exceed the time limit. We used combinatorial counts and synthetic ring matrices. No seven-vertex graph or trajectory was generated.
+
+The resource screen is complete. All 130 confirmation cells remain unstarted. Next is a six-vertex rehearsal of the production runner with checkpoint, timeout and audit tests. The existing size guards remain active. Launch requires a validated backend, an execution registration and explicit confirmation approval.
+
+## E06-001 · Preparation and flux
 
 [Preparation protocol](e06/PROTOCOL.md) · [Ground-state distributions and checks](e06/results.md) · [Checksummed record](e06/E06-001)
 
@@ -13,8 +21,6 @@ This project studies quantum evolution on a basis of simple graphs with fixed ve
 The dynamics baseline was a uniform incoherent mixture of the 5,005 labeled graphs. Its mean stays at 95.105% under either unitary by construction. E06 assumes a separate ground-state preparation for each Hamiltonian. It does not show that the system evolves into those states. E04 measured a different quantity, the variation of the flux response across individual starting graphs.
 
 All four ground states were nondegenerate. Full-space Lanczos agreed with two symmetry decompositions on the lowest energies. The largest eigenpair residual was 5.11e-13. Registration `f027732` is consumed. Run `.venv/bin/python -m e06.run --verify` to replay the pilot.
-
-Next is the E07 feasibility assessment and confirmation protocol for the fixed E04 comparison. The seven-vertex holdout remains closed.
 
 ## E05-A02 · Exploratory dephasing analysis
 
