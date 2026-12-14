@@ -1,0 +1,21 @@
+{
+  "status": "INCOMPLETE",
+  "analysis": "UNKNOWN",
+  "reason": "Controller record absent past deadline. Cause and final analysis progress unknown. Retrospective inventory only.",
+  "log": {
+    "zero": {
+      "status": "COMPLETE",
+      "reason": "",
+      "seconds": 221.1233752090484,
+      "completed": 21,
+      "remaining": 0
+    },
+    "quarter": {
+      "status": "COMPLETE",
+      "reason": "",
+      "seconds": 221.01790745789185,
+      "completed": 21,
+      "remaining": 0
+    }
+  }
+}
