@@ -40,3 +40,30 @@ class Stabilizer(unittest.TestCase):
         for header in ("4 1 0.5 1 2\n0 0 0 0 0\n2\n","7 1 0.5 1 1\n0 0 0 0 0\n0\n"):
             self.assertNotEqual(subprocess.run([BIN,"--reduced"],input=header,
                                                text=True,capture_output=True).returncode,0)
+
+
+class EquivalenceRecord(unittest.TestCase):
+    def test_archive(self):
+        import json
+        from e07.reduced import HERE,OUT,KEYS,audit,hashes,inputs,inventory,NAMES
+        from e07.reduction_report import render
+        record = json.loads((OUT/"summary.json").read_text())
+        self.assertEqual(record["status"],"PASS")
+        self.assertEqual(record["inputs"],inputs())
+        self.assertEqual(record["cells"],inventory())
+        self.assertEqual(hashes(),json.loads((OUT/"sha256.json").read_text()))
+        result = audit(NAMES)
+        self.assertEqual(result,json.loads((OUT/"measurements.json").read_text()))
+        self.assertEqual(set(result["checks"]),set(KEYS))
+        self.assertEqual(render(),(HERE/"reduction-results.md").read_text())
+
+    def test_reject_corrupt_dimension(self):
+        import gzip
+        from e07.reduced import OUT,decode
+        lines = gzip.decompress((OUT/"zero-19/raw.gz").read_bytes()).splitlines(keepends=True)
+        for replacement in (b"72 5005 0 0\n",b"1 109 0 0\n",b"72 109 nan 0\n"):
+            with self.assertRaises(ValueError):
+                decode(b"".join(lines[:-1])+replacement,19)
+        lines[-2] = b"5005 40 0 0.95 0\n"
+        with self.assertRaises(ValueError):
+            decode(b"".join(lines),19)

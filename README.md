@@ -4,15 +4,23 @@
 
 This project studies quantum evolution on a basis of simple graphs with fixed vertex and edge counts. Its first research question is whether configuration-space flux changes connectivity conditional on the starting graph while preserving the uniform ensemble mean.
 
-## Current status · E07 blocked by projected runtime
+## Current status · Six-vertex symmetry reduction passed, E07 holdout closed
+
+[Equivalence report](e07/reduction-results.md) · [Registration](e07/REDUCTION.md) · [Checkpoints](e07/E07-S01)
+
+**All 63 reduced trajectories agreed with the full six-vertex solver.** The largest absolute error across 424,683 destination probabilities was 1.45e-13. The largest difference in the integrated largest-component fraction was 7.36e-14. The solver groups states using only permutations that fix the individual starting graph, so each preparation remains a single labeled basis state.
+
+The total dimension across the 21 starts fell from 105,105 to 36,759 per arm. With the same four-worker schedule, elapsed time fell from 85.80 to 48.79 seconds (43.1%). These timings came from separate runs. The slowest start in each wave limits the benefit. One asymmetric graph still needs all 5,005 coordinates. Run `.venv/bin/python -m e07.reduced --verify` to replay the checks.
+
+E07-S01 is consumed. The F02 resource limit still blocks confirmation. Next is a separately registered resource screen for the reduced solver, accounting for different start sizes, operator construction and scheduling. All 130 confirmation cells remain unstarted. A new execution registration and explicit approval are still required.
+
+### E07-F02 · Full-wave resource limit
 
 [Full-wave report](e07/wave-results.md) · [Registration](e07/WAVE.md) · [Synthetic records](e07/E07-F02)
 
 **The end-to-end synthetic wave took 275.32 seconds against a 174.55-second target.** All four workers completed and passed their numerical checks. Scaling the measured wave to 33 waves with the registered allowance gives 11,357 seconds (3.15 hours), exceeding the two-hour confirmation budget. The sum of process memory peaks was 2,498 MiB against 4,096 MiB. E07-F02 is consumed with status `RESOURCE_LIMIT`. Replay the decision with `.venv/bin/python -m e07.wave --verify`.
 
 The slow pair needed 80 forward and 64 reverse steps, twice the counts of the faster pair. This occurred on synthetic matrices. The actual seven-vertex runtime and scientific response remain unknown. All 130 confirmation cells remain unstarted and the holdout is closed.
-
-Next is a development-only test of whether reducing the work per trajectory can meet the fixed budget. A candidate is grouping states by permutations that preserve each individual starting graph. Validate the full dynamics and numerical checks against the six-vertex archive before considering a new resource screen. Confirmation still requires a validated backend, a frozen execution registration and explicit approval.
 
 ### E07-R01 · Runner rehearsal
 
