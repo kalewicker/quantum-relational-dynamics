@@ -26,14 +26,14 @@ NAMES = ("zero","gauge","quarter")
 KEYS = [f"{name}-{i:02}" for name in NAMES for i in range(21)]
 
 
-def validate(data,i):
+def validate(data,i,*,block=5005):
     rows = data.splitlines()
     if len(rows)!=322 or any(len(row.split())!=24 for row in rows[:-1]) or len(rows[-1].split())!=5:
         raise ValueError("trajectory shape")
     x = np.loadtxt(rows[:-1])
     tail = np.array(rows[-1].split(),float)
     if (not np.isfinite(x).all() or not np.isfinite(tail).all()
-            or not np.array_equal(x[:,0],np.arange(321)) or tail[0]!=5005
+            or not np.array_equal(x[:,0],np.arange(321)) or tail[0]!=block
             or not 40<=tail[1]<=320 or tail[1]%1 or not 0<=tail[2]<=1.01e-10
             or not 0<=tail[3]<=1 or not 0<=tail[4]<=1e-7
             or abs(x[:,1]).max()>1e-9 or abs(x[:,2]).max()>1e-8

@@ -49,7 +49,7 @@ def directional(mass):
     return grids,float(abs(forward-backward).max())
 
 
-def evaluate(names, *, source=raw):
+def evaluate(names, *, source=raw, expected_blocks=5005):
     i,model = audit_model()
     arms,errors,masses = {},{},{}
     for name in names:
@@ -84,7 +84,7 @@ def evaluate(names, *, source=raw):
             metrics["opposite_flux"] = float(abs(joint-ref.transpose(2,1,0)).max())
             limits["opposite_flux"] = 1e-9
         fail = [k for k,t in limits.items() if not np.isfinite(metrics[k]) or metrics[k]>t]
-        if not np.all(checks[:,0]==5005):
+        if not np.all(checks[:,0]==expected_blocks):
             fail.append("reachability")
         if fail:
             errors[name]=fail
